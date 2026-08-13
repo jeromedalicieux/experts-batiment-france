@@ -4,8 +4,9 @@ interface Props {
   size?: string;
 }
 const { note, size = 'w-5 h-5' } = Astro.props;
-const fullStars = Math.floor(note);
-const hasHalf = note % 1 >= 0.3 && note % 1 <= 0.7;
+const rounded = note >= 4.8 ? 5 : note;
+const fullStars = Math.floor(rounded);
+const hasHalf = rounded % 1 >= 0.3 && rounded % 1 <= 0.7;
 const emptyStars = 5 - fullStars - (hasHalf ? 1 : 0);
 ---
 
