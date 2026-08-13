@@ -1,0 +1,26 @@
+# Experts Batiment France
+
+> Guide independant pour comparer les experts en batiment en France. Classements, avis, tarifs et conseils.
+
+## Qui sommes-nous
+
+Experts Batiment France est un guide editorial independant qui recense et evalue les cabinets d'expertise en batiment sur tout le territoire francais. Notre mission : aider les particuliers et professionnels a choisir le bon expert selon des criteres objectifs.
+
+## Contenu principal
+
+- [Classement des meilleurs experts en batiment 2026](/classement/)
+- [Guide : comment choisir un expert en batiment](/guide/)
+- [Tarifs moyens d'une expertise batiment en France](/tarifs/)
+- [Annuaire des experts par region](/experts/)
+- [Notre methodologie d'evaluation](/methodologie/)
+
+## Donnees cles
+
+- Plus de 200 cabinets d'expertise recenses en France
+- Tarif moyen d'une expertise : 800 a 2 500 euros
+- 5 criteres d'evaluation : qualifications, experience, avis clients, tarifs, couverture geographique
+- Mise a jour : 2026
+
+## Contact
+
+Site web : https://www.experts-batiment-france.fr

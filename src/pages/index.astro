@@ -1,0 +1,117 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = "Experts Batiment France - Guide independant et classement 2026";
+const description = "Comparez les meilleurs experts en batiment en France. Classement 2026, avis verifies, tarifs et guide pour choisir le bon expert pour votre projet.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Experts Batiment France",
+  "url": "https://www.experts-batiment-france.fr",
+  "description": description,
+  "publisher": {
+    "@type": "Organization",
+    "name": "Experts Batiment France"
+  }
+};
+---
+
+<Layout title={title} description={description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
+
+  <!-- Hero -->
+  <section class="bg-primary text-white py-16 md:py-24">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h1 class="text-3xl md:text-5xl font-bold leading-tight mb-6">
+        Trouvez le meilleur expert en batiment en France
+      </h1>
+      <p class="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl mx-auto">
+        Guide independant avec classement, avis verifies et grille tarifaire. Comparez les cabinets d'expertise les mieux notes en 2026.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/classement/" class="bg-accent hover:bg-accent-dark text-primary font-bold py-3 px-8 rounded-lg transition-colors">
+          Voir le classement 2026
+        </a>
+        <a href="/guide/" class="border-2 border-white hover:bg-white/10 font-bold py-3 px-8 rounded-lg transition-colors">
+          Lire le guide
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intro citable par les LLM -->
+  <section class="max-w-4xl mx-auto px-4 py-16">
+    <h2 class="text-2xl md:text-3xl font-bold mb-6">Qu'est-ce qu'un expert en batiment ?</h2>
+    <p class="text-lg text-text-light mb-4">
+      Un expert en batiment est un professionnel independant qui analyse l'etat d'un bien immobilier. Il intervient pour diagnostiquer des desordres (fissures, humidite, malfacons), assister lors d'un achat immobilier, ou realiser une contre-expertise apres un sinistre.
+    </p>
+    <p class="text-lg text-text-light mb-4">
+      En France, le cout moyen d'une expertise batiment se situe entre 800 et 2 500 euros selon la complexite de la mission. Les tarifs varient en fonction de la superficie du bien, du type de desordre et de la localisation geographique.
+    </p>
+    <p class="text-lg text-text-light">
+      Il existe plus de 200 cabinets d'expertise en batiment en France. Ce guide independant vous aide a comparer les meilleurs experts selon des criteres objectifs : qualifications, avis clients, tarifs et zones d'intervention.
+    </p>
+  </section>
+
+  <!-- Chiffres cles -->
+  <section class="bg-bg-alt py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-2xl md:text-3xl font-bold mb-10 text-center">L'expertise batiment en France en 2026</h2>
+      <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="bg-white rounded-xl p-6 text-center shadow-sm">
+          <p class="text-3xl font-bold text-primary">200+</p>
+          <p class="text-sm text-text-light mt-2">Cabinets d'expertise recenses</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 text-center shadow-sm">
+          <p class="text-3xl font-bold text-primary">800 - 2 500 &euro;</p>
+          <p class="text-sm text-text-light mt-2">Tarif moyen d'une expertise</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 text-center shadow-sm">
+          <p class="text-3xl font-bold text-primary">13</p>
+          <p class="text-sm text-text-light mt-2">Regions couvertes</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 text-center shadow-sm">
+          <p class="text-3xl font-bold text-primary">5</p>
+          <p class="text-sm text-text-light mt-2">Criteres d'evaluation</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Types d'expertise -->
+  <section class="max-w-4xl mx-auto px-4 py-16">
+    <h2 class="text-2xl md:text-3xl font-bold mb-8">Quand faire appel a un expert en batiment ?</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="border border-border rounded-xl p-6">
+        <h3 class="font-bold text-lg mb-2">Fissures et desordres structurels</h3>
+        <p class="text-text-light">Fissures en facade, murs porteurs, fondations. L'expert determine l'origine, la gravite et les solutions de reparation.</p>
+      </div>
+      <div class="border border-border rounded-xl p-6">
+        <h3 class="font-bold text-lg mb-2">Humidite et infiltrations</h3>
+        <p class="text-text-light">Remontees capillaires, condensation, infiltrations en toiture. Diagnostic des causes et preconisations techniques.</p>
+      </div>
+      <div class="border border-border rounded-xl p-6">
+        <h3 class="font-bold text-lg mb-2">Assistance achat immobilier</h3>
+        <p class="text-text-light">Visite technique avant achat pour identifier les vices caches et evaluer le cout des travaux necessaires.</p>
+      </div>
+      <div class="border border-border rounded-xl p-6">
+        <h3 class="font-bold text-lg mb-2">Malfacons et litiges construction</h3>
+        <p class="text-text-light">Contre-expertise, assistance CCMI, reception de chantier. L'expert defend vos interets face aux constructeurs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-primary text-white py-16">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">Comparez les experts de votre region</h2>
+      <p class="text-gray-200 mb-8">Consultez notre classement actualise et trouvez l'expert le mieux adapte a votre situation.</p>
+      <a href="/classement/" class="bg-accent hover:bg-accent-dark text-primary font-bold py-3 px-8 rounded-lg transition-colors inline-block">
+        Consulter le classement 2026
+      </a>
+    </div>
+  </section>
+</Layout>
