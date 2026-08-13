@@ -1,0 +1,85 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = "Contact - Experts Batiment France";
+const description = "Contactez l'equipe Experts Batiment France. Demande d'information, signalement d'erreur ou demande de referencement dans notre annuaire.";
+---
+
+<Layout title={title} description={description}>
+  <section class="bg-france-blue text-white py-10">
+    <div class="max-w-5xl mx-auto px-4">
+      <p class="text-sm uppercase tracking-wide text-blue-200 mb-2">Contact</p>
+      <h1 class="text-2xl md:text-3xl font-extrabold">Contactez-nous</h1>
+    </div>
+  </section>
+
+  <div class="max-w-5xl mx-auto px-4 py-12">
+    <div class="grid md:grid-cols-3 gap-10">
+      <!-- Formulaire -->
+      <div class="md:col-span-2">
+        <form id="contact-form" class="space-y-5">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="nom" class="block text-sm font-bold mb-1">Nom <span class="text-france-red">*</span></label>
+              <input type="text" id="nom" name="nom" required class="w-full border border-border px-4 py-3 text-sm focus:border-france-blue focus:outline-none" />
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-bold mb-1">Email <span class="text-france-red">*</span></label>
+              <input type="email" id="email" name="email" required class="w-full border border-border px-4 py-3 text-sm focus:border-france-blue focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <label for="sujet" class="block text-sm font-bold mb-1">Sujet <span class="text-france-red">*</span></label>
+            <select id="sujet" name="sujet" required class="w-full border border-border px-4 py-3 text-sm focus:border-france-blue focus:outline-none bg-white">
+              <option value="">Selectionnez un sujet</option>
+              <option value="information">Demande d'information</option>
+              <option value="referencement">Referencement dans l'annuaire</option>
+              <option value="erreur">Signaler une erreur</option>
+              <option value="partenariat">Proposition de partenariat</option>
+              <option value="autre">Autre</option>
+            </select>
+          </div>
+          <div>
+            <label for="message" class="block text-sm font-bold mb-1">Message <span class="text-france-red">*</span></label>
+            <textarea id="message" name="message" rows="6" required class="w-full border border-border px-4 py-3 text-sm focus:border-france-blue focus:outline-none resize-vertical"></textarea>
+          </div>
+          <div>
+            <button type="submit" class="bg-france-blue text-white font-bold py-3 px-8 text-sm transition-colors hover:bg-primary-light inline-flex items-center gap-2">
+              Envoyer le message
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+          <p class="text-xs text-text-light">Les champs marques d'un <span class="text-france-red">*</span> sont obligatoires. Vos donnees sont traitees conformement a notre politique de confidentialite.</p>
+        </form>
+        <div id="contact-success" class="hidden bg-[#b8fec9] border border-[#18753c] p-5 mt-5">
+          <p class="text-sm font-bold text-[#18753c]">Message envoye avec succes. Nous vous repondrons dans les meilleurs delais.</p>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="space-y-6">
+        <div class="bg-white border border-border p-6">
+          <h2 class="text-sm font-extrabold uppercase tracking-wide mb-4 text-france-blue">Referencement</h2>
+          <p class="text-sm text-text-light leading-relaxed">Vous etes expert en batiment et souhaitez apparaitre dans notre annuaire ? Remplissez le formulaire avec le sujet "Referencement dans l'annuaire".</p>
+        </div>
+        <div class="bg-white border border-border p-6">
+          <h2 class="text-sm font-extrabold uppercase tracking-wide mb-4 text-france-blue">Delai de reponse</h2>
+          <p class="text-sm text-text-light leading-relaxed">Nous nous engageons a repondre a toutes les demandes sous 48 heures ouvrables.</p>
+        </div>
+        <div class="bg-white border border-border p-6">
+          <h2 class="text-sm font-extrabold uppercase tracking-wide mb-4 text-france-blue">Signaler une erreur</h2>
+          <p class="text-sm text-text-light leading-relaxed">Une information inexacte sur notre site ? Signalez-la et nous la corrigerons dans les plus brefs delais.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  document.getElementById('contact-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    // Pour l'instant, affiche juste le message de succes
+    document.getElementById('contact-form')?.classList.add('hidden');
+    document.getElementById('contact-success')?.classList.remove('hidden');
+  });
+</script>

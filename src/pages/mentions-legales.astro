@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = "Mentions legales - Experts Batiment France";
+const description = "Mentions legales du site Experts Batiment France. Editeur, hebergement, propriete intellectuelle et protection des donnees.";
+---
+
+<Layout title={title} description={description}>
+  <section class="bg-france-blue text-white py-10">
+    <div class="max-w-5xl mx-auto px-4">
+      <h1 class="text-2xl md:text-3xl font-extrabold">Mentions legales</h1>
+    </div>
+  </section>
+
+  <div class="max-w-3xl mx-auto px-4 py-12 space-y-10">
+    <section>
+      <h2 class="text-lg font-extrabold mb-3">Editeur du site</h2>
+      <div class="bg-white border border-border p-6 text-sm text-text-light leading-relaxed">
+        <p>Experts Batiment France</p>
+        <p>Site editorial independant</p>
+        <p>Contact : <a href="/contact/" class="text-france-blue underline underline-offset-2">Formulaire de contact</a></p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-lg font-extrabold mb-3">Hebergement</h2>
+      <div class="bg-white border border-border p-6 text-sm text-text-light leading-relaxed">
+        <p>Cloudflare, Inc.</p>
+        <p>101 Townsend Street, San Francisco, CA 94107, USA</p>
+        <p>www.cloudflare.com</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-lg font-extrabold mb-3">Propriete intellectuelle</h2>
+      <div class="bg-white border border-border p-6 text-sm text-text-light leading-relaxed">
+        <p>L'ensemble du contenu de ce site (textes, images, graphismes, logo, structure) est protege par le droit d'auteur. Toute reproduction, meme partielle, est soumise a autorisation prealable.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-lg font-extrabold mb-3">Protection des donnees personnelles</h2>
+      <div class="bg-white border border-border p-6 text-sm text-text-light leading-relaxed space-y-3">
+        <p>Les donnees collectees via le formulaire de contact (nom, email, message) sont utilisees uniquement pour repondre a votre demande. Elles ne sont ni vendues, ni transmises a des tiers.</p>
+        <p>Conformement au Reglement General sur la Protection des Donnees (RGPD), vous disposez d'un droit d'acces, de rectification et de suppression de vos donnees. Pour exercer ce droit, contactez-nous via notre <a href="/contact/" class="text-france-blue underline underline-offset-2">formulaire de contact</a>.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-lg font-extrabold mb-3">Responsabilite</h2>
+      <div class="bg-white border border-border p-6 text-sm text-text-light leading-relaxed">
+        <p>Les informations publiees sur ce site le sont a titre indicatif. Experts Batiment France s'efforce de maintenir des informations exactes et a jour, mais ne peut garantir l'exhaustivite ni l'exactitude des donnees presentees. Les classements et evaluations sont etablis selon la methodologie decrite sur la page <a href="/methodologie/" class="text-france-blue underline underline-offset-2">Methodologie</a>.</p>
+      </div>
+    </section>
+  </div>
+</Layout>
