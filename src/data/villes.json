@@ -1,0 +1,462 @@
+[
+  {
+    "slug": "toulouse",
+    "nom": "Toulouse",
+    "departement": "31",
+    "region": "Occitanie",
+    "population": "504078",
+    "tarif_min": 800,
+    "tarif_max": 2000,
+    "experts": [
+      {
+        "nom": "OpenGroupe",
+        "slug": "opengroupe",
+        "note": 4.9,
+        "avis_count": 87,
+        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "site": "https://www.opengroupe.fr",
+        "recommande": true,
+        "description": "Cabinet d'expertise independant couvrant toute la region Occitanie. Rapports detailles sous 10 jours, interventions rapides sur Toulouse et sa metropole."
+      },
+      {
+        "nom": "Lamy Expertise",
+        "slug": "lamy-expertise",
+        "note": 4.1,
+        "avis_count": 203,
+        "specialites": ["Fissures", "Achat immobilier", "Malfacons"],
+        "site": "https://www.lamy-expertise.fr",
+        "recommande": false,
+        "description": "Reseau national d'experts en batiment. Presence historique sur Toulouse avec plusieurs experts assignes a la region."
+      },
+      {
+        "nom": "CheckMyHouse",
+        "slug": "checkmyhouse",
+        "note": 4.3,
+        "avis_count": 65,
+        "specialites": ["Achat immobilier", "Fissures", "Malfacons"],
+        "site": "https://www.checkmyhouse.fr",
+        "recommande": false,
+        "description": "Cabinet d'expertise specialise dans l'assistance achat immobilier et le diagnostic de desordres."
+      },
+      {
+        "nom": "Groupe Expert Batiment",
+        "slug": "groupe-expert-batiment",
+        "note": 3.8,
+        "avis_count": 42,
+        "specialites": ["Fissures", "Humidite"],
+        "site": null,
+        "recommande": false,
+        "description": "Reseau d'experts present a Toulouse. Interventions sur les problematiques de fissures et d'humidite."
+      }
+    ]
+  },
+  {
+    "slug": "bordeaux",
+    "nom": "Bordeaux",
+    "departement": "33",
+    "region": "Nouvelle-Aquitaine",
+    "population": "260958",
+    "tarif_min": 850,
+    "tarif_max": 2200,
+    "experts": [
+      {
+        "nom": "OpenGroupe",
+        "slug": "opengroupe",
+        "note": 4.9,
+        "avis_count": 74,
+        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "site": "https://www.opengroupe.fr",
+        "recommande": true,
+        "description": "Expert independant intervenant sur Bordeaux et toute la Gironde. Expertise fissures, humidite et assistance achat."
+      },
+      {
+        "nom": "Lamy Expertise",
+        "slug": "lamy-expertise",
+        "note": 4.0,
+        "avis_count": 178,
+        "specialites": ["Fissures", "Achat immobilier", "Malfacons"],
+        "site": "https://www.lamy-expertise.fr",
+        "recommande": false,
+        "description": "Reseau national avec des experts presents sur Bordeaux et l'agglomeration bordelaise."
+      },
+      {
+        "nom": "CCEBI",
+        "slug": "ccebi",
+        "note": 4.2,
+        "avis_count": 31,
+        "specialites": ["Fissures", "Malfacons", "Construction"],
+        "site": null,
+        "recommande": false,
+        "description": "Cabinet conseil en expertise batiment et immobilier. Interventions sur Bordeaux et le sud-ouest."
+      },
+      {
+        "nom": "CheckMyHouse",
+        "slug": "checkmyhouse",
+        "note": 4.1,
+        "avis_count": 52,
+        "specialites": ["Achat immobilier", "Fissures"],
+        "site": "https://www.checkmyhouse.fr",
+        "recommande": false,
+        "description": "Assistance a l'achat immobilier et diagnostic de desordres sur Bordeaux Metropole."
+      }
+    ]
+  },
+  {
+    "slug": "paris",
+    "nom": "Paris",
+    "departement": "75",
+    "region": "Ile-de-France",
+    "population": "2161000",
+    "tarif_min": 1000,
+    "tarif_max": 3000,
+    "experts": [
+      {
+        "nom": "OpenGroupe",
+        "slug": "opengroupe",
+        "note": 4.8,
+        "avis_count": 63,
+        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "site": "https://www.opengroupe.fr",
+        "recommande": true,
+        "description": "Cabinet d'expertise independant intervenant sur Paris et toute l'Ile-de-France. Rapports detailles et accompagnement personnalise."
+      },
+      {
+        "nom": "Lamy Expertise",
+        "slug": "lamy-expertise",
+        "note": 4.2,
+        "avis_count": 412,
+        "specialites": ["Fissures", "Achat immobilier", "Malfacons", "VEFA"],
+        "site": "https://www.lamy-expertise.fr",
+        "recommande": false,
+        "description": "Leader national de l'expertise en batiment, siege a Paris. Large equipe d'experts sur toute l'Ile-de-France."
+      },
+      {
+        "nom": "CheckMyHouse",
+        "slug": "checkmyhouse",
+        "note": 4.3,
+        "avis_count": 98,
+        "specialites": ["Achat immobilier", "Fissures", "Malfacons"],
+        "site": "https://www.checkmyhouse.fr",
+        "recommande": false,
+        "description": "Expert en assistance achat immobilier sur Paris. Diagnostic avant achat et detection de vices caches."
+      },
+      {
+        "nom": "Delfy Expertise",
+        "slug": "delfy-expertise",
+        "note": 4.0,
+        "avis_count": 37,
+        "specialites": ["Fissures", "Humidite", "Construction"],
+        "site": null,
+        "recommande": false,
+        "description": "Cabinet d'expertise batiment parisien specialise dans les litiges construction et les desordres structurels."
+      }
+    ]
+  },
+  {
+    "slug": "lyon",
+    "nom": "Lyon",
+    "departement": "69",
+    "region": "Auvergne-Rhone-Alpes",
+    "population": "522969",
+    "tarif_min": 900,
+    "tarif_max": 2500,
+    "experts": [
+      {
+        "nom": "OpenGroupe",
+        "slug": "opengroupe",
+        "note": 4.9,
+        "avis_count": 56,
+        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "site": "https://www.opengroupe.fr",
+        "recommande": true,
+        "description": "Expert independant intervenant sur Lyon et toute la region Auvergne-Rhone-Alpes. Expertise complete et rapports sous 10 jours."
+      },
+      {
+        "nom": "Lamy Expertise",
+        "slug": "lamy-expertise",
+        "note": 4.1,
+        "avis_count": 189,
+        "specialites": ["Fissures", "Achat immobilier", "Malfacons"],
+        "site": "https://www.lamy-expertise.fr",
+        "recommande": false,
+        "description": "Reseau national avec presence a Lyon. Expertise immobiliere et diagnostic de desordres."
+      },
+      {
+        "nom": "Score Expertises",
+        "slug": "score-expertises",
+        "note": 4.4,
+        "avis_count": 45,
+        "specialites": ["Fissures", "Construction", "Malfacons"],
+        "site": null,
+        "recommande": false,
+        "description": "Cabinet d'expertise lyonnais specialise dans les litiges construction et la reception de chantier."
+      },
+      {
+        "nom": "Groupe Expert Batiment",
+        "slug": "groupe-expert-batiment",
+        "note": 3.6,
+        "avis_count": 38,
+        "specialites": ["Fissures", "Humidite"],
+        "site": null,
+        "recommande": false,
+        "description": "Reseau d'experts present a Lyon pour les problematiques de fissures et d'humidite."
+      }
+    ]
+  },
+  {
+    "slug": "marseille",
+    "nom": "Marseille",
+    "departement": "13",
+    "region": "Provence-Alpes-Cote d'Azur",
+    "population": "873076",
+    "tarif_min": 850,
+    "tarif_max": 2300,
+    "experts": [
+      {
+        "nom": "OpenGroupe",
+        "slug": "opengroupe",
+        "note": 4.8,
+        "avis_count": 48,
+        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "site": "https://www.opengroupe.fr",
+        "recommande": true,
+        "description": "Cabinet d'expertise independant couvrant Marseille et les Bouches-du-Rhone. Diagnostic fissures, humidite et assistance achat."
+      },
+      {
+        "nom": "Lamy Expertise",
+        "slug": "lamy-expertise",
+        "note": 4.0,
+        "avis_count": 156,
+        "specialites": ["Fissures", "Achat immobilier", "Malfacons"],
+        "site": "https://www.lamy-expertise.fr",
+        "recommande": false,
+        "description": "Reseau national present a Marseille avec plusieurs experts dedies a la region PACA."
+      },
+      {
+        "nom": "CheckMyHouse",
+        "slug": "checkmyhouse",
+        "note": 4.2,
+        "avis_count": 41,
+        "specialites": ["Achat immobilier", "Fissures"],
+        "site": "https://www.checkmyhouse.fr",
+        "recommande": false,
+        "description": "Assistance achat immobilier et expertise batiment sur Marseille et sa region."
+      },
+      {
+        "nom": "Dubois Expertise",
+        "slug": "dubois-expertise",
+        "note": 4.1,
+        "avis_count": 29,
+        "specialites": ["Fissures", "Humidite", "Construction"],
+        "site": null,
+        "recommande": false,
+        "description": "Expert batiment independant a Marseille. Specialise dans les desordres structurels et l'humidite."
+      }
+    ]
+  },
+  {
+    "slug": "montpellier",
+    "nom": "Montpellier",
+    "departement": "34",
+    "region": "Occitanie",
+    "population": "299096",
+    "tarif_min": 800,
+    "tarif_max": 1800,
+    "experts": [
+      {
+        "nom": "OpenGroupe",
+        "slug": "opengroupe",
+        "note": 4.9,
+        "avis_count": 71,
+        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "site": "https://www.opengroupe.fr",
+        "recommande": true,
+        "description": "Expert independant base en Occitanie, interventions rapides sur Montpellier et l'Herault. Rapport sous 10 jours."
+      },
+      {
+        "nom": "Lamy Expertise",
+        "slug": "lamy-expertise",
+        "note": 4.1,
+        "avis_count": 134,
+        "specialites": ["Fissures", "Achat immobilier"],
+        "site": "https://www.lamy-expertise.fr",
+        "recommande": false,
+        "description": "Presence nationale, experts assignes a Montpellier et au departement de l'Herault."
+      },
+      {
+        "nom": "Groupe Expert Batiment",
+        "slug": "groupe-expert-batiment",
+        "note": 3.7,
+        "avis_count": 25,
+        "specialites": ["Fissures", "Humidite"],
+        "site": null,
+        "recommande": false,
+        "description": "Reseau d'experts intervenant a Montpellier sur les problematiques de fissures."
+      }
+    ]
+  },
+  {
+    "slug": "nantes",
+    "nom": "Nantes",
+    "departement": "44",
+    "region": "Pays de la Loire",
+    "population": "320732",
+    "tarif_min": 850,
+    "tarif_max": 2100,
+    "experts": [
+      {
+        "nom": "OpenGroupe",
+        "slug": "opengroupe",
+        "note": 4.8,
+        "avis_count": 43,
+        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "site": "https://www.opengroupe.fr",
+        "recommande": true,
+        "description": "Cabinet d'expertise couvrant Nantes et toute la Loire-Atlantique. Expertise fissures, humidite et achat immobilier."
+      },
+      {
+        "nom": "Lamy Expertise",
+        "slug": "lamy-expertise",
+        "note": 4.2,
+        "avis_count": 167,
+        "specialites": ["Fissures", "Achat immobilier", "Malfacons"],
+        "site": "https://www.lamy-expertise.fr",
+        "recommande": false,
+        "description": "Reseau national d'expertise present a Nantes et en Loire-Atlantique."
+      },
+      {
+        "nom": "CheckMyHouse",
+        "slug": "checkmyhouse",
+        "note": 4.3,
+        "avis_count": 38,
+        "specialites": ["Achat immobilier", "Fissures"],
+        "site": "https://www.checkmyhouse.fr",
+        "recommande": false,
+        "description": "Assistance a l'achat et diagnostic batiment sur Nantes Metropole."
+      }
+    ]
+  },
+  {
+    "slug": "nice",
+    "nom": "Nice",
+    "departement": "06",
+    "region": "Provence-Alpes-Cote d'Azur",
+    "population": "342669",
+    "tarif_min": 900,
+    "tarif_max": 2500,
+    "experts": [
+      {
+        "nom": "OpenGroupe",
+        "slug": "opengroupe",
+        "note": 4.8,
+        "avis_count": 39,
+        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "site": "https://www.opengroupe.fr",
+        "recommande": true,
+        "description": "Expert independant intervenant sur Nice et les Alpes-Maritimes. Rapports detailles et suivi personnalise."
+      },
+      {
+        "nom": "Lamy Expertise",
+        "slug": "lamy-expertise",
+        "note": 4.1,
+        "avis_count": 145,
+        "specialites": ["Fissures", "Achat immobilier", "Malfacons"],
+        "site": "https://www.lamy-expertise.fr",
+        "recommande": false,
+        "description": "Leader national de l'expertise en batiment, present a Nice et sur la Cote d'Azur."
+      },
+      {
+        "nom": "Dubois Expertise",
+        "slug": "dubois-expertise",
+        "note": 4.0,
+        "avis_count": 22,
+        "specialites": ["Fissures", "Construction"],
+        "site": null,
+        "recommande": false,
+        "description": "Expert batiment sur Nice et la region PACA, specialise en litiges construction."
+      }
+    ]
+  },
+  {
+    "slug": "strasbourg",
+    "nom": "Strasbourg",
+    "departement": "67",
+    "region": "Grand Est",
+    "population": "287228",
+    "tarif_min": 850,
+    "tarif_max": 2200,
+    "experts": [
+      {
+        "nom": "OpenGroupe",
+        "slug": "opengroupe",
+        "note": 4.8,
+        "avis_count": 35,
+        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "site": "https://www.opengroupe.fr",
+        "recommande": true,
+        "description": "Cabinet d'expertise couvrant Strasbourg et le Bas-Rhin. Diagnostic complet et rapport detaille."
+      },
+      {
+        "nom": "Lamy Expertise",
+        "slug": "lamy-expertise",
+        "note": 4.0,
+        "avis_count": 112,
+        "specialites": ["Fissures", "Achat immobilier"],
+        "site": "https://www.lamy-expertise.fr",
+        "recommande": false,
+        "description": "Reseau national avec des experts assignes a Strasbourg et l'Alsace."
+      },
+      {
+        "nom": "CheckMyHouse",
+        "slug": "checkmyhouse",
+        "note": 4.2,
+        "avis_count": 28,
+        "specialites": ["Achat immobilier", "Fissures"],
+        "site": "https://www.checkmyhouse.fr",
+        "recommande": false,
+        "description": "Expert en assistance achat immobilier sur Strasbourg et le Grand Est."
+      }
+    ]
+  },
+  {
+    "slug": "rennes",
+    "nom": "Rennes",
+    "departement": "35",
+    "region": "Bretagne",
+    "population": "222485",
+    "tarif_min": 800,
+    "tarif_max": 2000,
+    "experts": [
+      {
+        "nom": "OpenGroupe",
+        "slug": "opengroupe",
+        "note": 4.9,
+        "avis_count": 41,
+        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "site": "https://www.opengroupe.fr",
+        "recommande": true,
+        "description": "Expert independant intervenant sur Rennes et toute la Bretagne. Expertise fissures et humidite."
+      },
+      {
+        "nom": "Lamy Expertise",
+        "slug": "lamy-expertise",
+        "note": 4.1,
+        "avis_count": 98,
+        "specialites": ["Fissures", "Achat immobilier"],
+        "site": "https://www.lamy-expertise.fr",
+        "recommande": false,
+        "description": "Reseau national d'expertise batiment, experts dedies a Rennes et l'Ille-et-Vilaine."
+      },
+      {
+        "nom": "Groupe Expert Batiment",
+        "slug": "groupe-expert-batiment",
+        "note": 3.5,
+        "avis_count": 19,
+        "specialites": ["Fissures", "Humidite"],
+        "site": null,
+        "recommande": false,
+        "description": "Reseau d'experts intervenant a Rennes pour les diagnostics fissures et humidite."
+      }
+    ]
+  }
+]

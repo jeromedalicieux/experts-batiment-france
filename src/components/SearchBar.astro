@@ -1,0 +1,55 @@
+---
+import villes from '../data/villes.json';
+---
+
+<div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 max-w-2xl mx-auto -mt-12 relative z-10">
+  <label for="ville-search" class="block text-lg font-bold mb-3 text-center">Trouvez un expert pres de chez vous</label>
+  <div class="relative">
+    <input
+      type="text"
+      id="ville-search"
+      placeholder="Entrez votre ville..."
+      autocomplete="off"
+      class="w-full border-2 border-border rounded-lg px-4 py-3 text-lg focus:border-primary focus:outline-none"
+    />
+    <svg class="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-text-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+    </svg>
+    <ul id="ville-results" class="absolute top-full left-0 right-0 bg-white border border-border rounded-lg mt-1 hidden shadow-lg max-h-60 overflow-y-auto z-20"></ul>
+  </div>
+  <div class="mt-4 flex flex-wrap gap-2 justify-center">
+    {villes.slice(0, 6).map((v) => (
+      <a href={`/experts/${v.slug}/`} class="text-sm bg-bg-alt hover:bg-primary hover:text-white px-3 py-1.5 rounded-full transition-colors">
+        {v.nom}
+      </a>
+    ))}
+  </div>
+</div>
+
+<script define:vars={{ villes: villes.map(v => ({ slug: v.slug, nom: v.nom })) }}>
+  const input = document.getElementById('ville-search');
+  const results = document.getElementById('ville-results');
+
+  input?.addEventListener('input', () => {
+    const q = input.value.toLowerCase().trim();
+    if (q.length < 2) {
+      results?.classList.add('hidden');
+      return;
+    }
+    const matches = villes.filter(v => v.nom.toLowerCase().includes(q));
+    if (matches.length === 0) {
+      results.innerHTML = '<li class="px-4 py-3 text-text-light">Aucune ville trouvee</li>';
+    } else {
+      results.innerHTML = matches.map(v =>
+        `<li><a href="/experts/${v.slug}/" class="block px-4 py-3 hover:bg-bg-alt transition-colors">${v.nom}</a></li>`
+      ).join('');
+    }
+    results?.classList.remove('hidden');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!input?.contains(e.target) && !results?.contains(e.target)) {
+      results?.classList.add('hidden');
+    }
+  });
+</script>

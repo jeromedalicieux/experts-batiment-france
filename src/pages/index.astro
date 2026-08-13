@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SearchBar from '../components/SearchBar.astro';
 
 const title = "Experts Batiment France - Guide independant et classement 2026";
 const description = "Comparez les meilleurs experts en batiment en France. Classement 2026, avis verifies, tarifs et guide pour choisir le bon expert pour votre projet.";
@@ -41,6 +42,11 @@ const schema = {
       </div>
     </div>
   </section>
+
+  <!-- Barre de recherche -->
+  <div class="max-w-4xl mx-auto px-4">
+    <SearchBar />
+  </div>
 
   <!-- Intro citable par les LLM -->
   <section class="max-w-4xl mx-auto px-4 py-16">
