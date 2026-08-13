@@ -1,0 +1,117 @@
+---
+import Layout from '../layouts/Layout.astro';
+import villes from '../data/villes.json';
+
+const title = "Tarifs expertise batiment 2026 - Grille de prix par ville et type de mission";
+const description = "Combien coute une expertise en batiment en France en 2026 ? Grille tarifaire par ville et type de mission : fissures, humidite, achat immobilier, malfacons.";
+
+// Tarifs nationaux par type
+const tarifsTypes = [
+  { type: "Expertise fissures", min: 800, max: 1500, desc: "Analyse de l'origine, gravite et plan de reparation" },
+  { type: "Expertise humidite", min: 800, max: 1400, desc: "Remontees capillaires, infiltrations, condensation" },
+  { type: "Assistance achat immobilier", min: 640, max: 1200, desc: "Visite technique avant achat, detection vices caches" },
+  { type: "Expertise malfacons / litige", min: 960, max: 2500, desc: "Contre-expertise, reception chantier, non-conformite" },
+  { type: "Contre-expertise sinistre", min: 800, max: 3000, desc: "Degat des eaux, incendie, catastrophe naturelle" },
+  { type: "Expertise structure / fondations", min: 1200, max: 3000, desc: "Etude structurelle approfondie, sous-oeuvre" },
+];
+
+// Facteurs influencant le prix
+const facteurs = [
+  { titre: "Superficie du bien", desc: "Un appartement de 50m2 coutera moins cher qu'une maison de 200m2. Au-dela de 150m2, un supplement est generalement applique." },
+  { titre: "Type de desordre", desc: "Une expertise fissures simple est moins couteuse qu'une expertise structure avec sondages destructifs." },
+  { titre: "Localisation", desc: "Les tarifs en Ile-de-France sont 15 a 25% plus eleves que la moyenne nationale en raison du cout de la vie et des deplacements." },
+  { titre: "Urgence", desc: "Une intervention sous 48h peut entrainer un supplement de 20 a 30% par rapport au tarif standard." },
+  { titre: "Complexite du rapport", desc: "Un rapport destine a une procedure judiciaire necessite plus de travail qu'un rapport de conseil simple." },
+];
+---
+
+<Layout title={title} description={description}>
+  <section class="bg-france-blue text-white py-10">
+    <div class="max-w-5xl mx-auto px-4">
+      <p class="text-sm uppercase tracking-wide text-blue-200 mb-2">Tarifs 2026</p>
+      <h1 class="text-2xl md:text-3xl font-extrabold">Grille tarifaire expertise batiment</h1>
+      <p class="text-blue-100 mt-2 text-sm">Prix constates en France — Mis a jour en aout 2026</p>
+    </div>
+  </section>
+
+  <div class="max-w-5xl mx-auto px-4 py-12">
+
+    <!-- Intro citable -->
+    <div class="bg-white border-l-4 border-l-france-blue p-5 mb-10 border border-border max-w-3xl">
+      <p class="text-base leading-relaxed">
+        En France, le cout moyen d'une expertise en batiment se situe entre <strong>800 et 2 500 euros</strong> en 2026. Le tarif depend du type de mission, de la superficie du bien et de la localisation geographique. L'assistance achat immobilier est la prestation la moins couteuse (a partir de 640 euros), tandis qu'une expertise structure approfondie peut atteindre 3 000 euros.
+      </p>
+    </div>
+
+    <!-- Tarifs par type -->
+    <h2 class="text-xl font-extrabold mb-6">Tarifs par type d'expertise</h2>
+    <div class="bg-white border border-border overflow-hidden mb-12">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b-2 border-france-blue bg-bg">
+            <th class="text-left p-4 font-bold">Type d'expertise</th>
+            <th class="text-left p-4 font-bold hidden sm:table-cell">Description</th>
+            <th class="text-right p-4 font-bold">Tarif indicatif</th>
+          </tr>
+        </thead>
+        <tbody>
+          {tarifsTypes.map((t, i) => (
+            <tr class={`border-b border-border ${i % 2 === 0 ? '' : 'bg-bg/50'}`}>
+              <td class="p-4 font-medium">{t.type}</td>
+              <td class="p-4 text-text-light hidden sm:table-cell">{t.desc}</td>
+              <td class="p-4 text-right font-bold text-france-blue whitespace-nowrap">{t.min} - {t.max} &euro;</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Tarifs par ville -->
+    <h2 class="text-xl font-extrabold mb-2">Tarifs par ville</h2>
+    <p class="text-text-light text-sm mb-6">Fourchettes de prix constatees dans les 10 principales villes de France en 2026</p>
+    <div class="grid sm:grid-cols-2 gap-4 mb-12">
+      {villes.map((v) => (
+        <a href={`/experts/${v.slug}/`} class="bg-white border border-border p-5 hover:border-france-blue transition-colors group">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-bold group-hover:text-france-blue transition-colors">{v.nom}</h3>
+            <span class="text-xs text-text-light">Dept. {v.departement}</span>
+          </div>
+          <p class="text-2xl font-extrabold text-france-blue">{v.tarif_min} - {v.tarif_max} &euro;</p>
+          <p class="text-xs text-text-light mt-1">{v.experts.length} cabinets compares — {v.region}</p>
+        </a>
+      ))}
+    </div>
+
+    <!-- Facteurs -->
+    <h2 class="text-xl font-extrabold mb-6">Ce qui influence le prix</h2>
+    <div class="space-y-4 mb-12 max-w-3xl">
+      {facteurs.map((f, i) => (
+        <div class={`bg-white border-l-4 ${i % 2 === 0 ? 'border-l-france-blue' : 'border-l-france-red'} p-5 border border-border`}>
+          <h3 class="font-bold text-sm mb-1">{f.titre}</h3>
+          <p class="text-sm text-text-light leading-relaxed">{f.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Conseils -->
+    <div class="max-w-3xl">
+      <h2 class="text-xl font-extrabold mb-6">Conseils pour obtenir le meilleur prix</h2>
+      <div class="bg-white border border-border p-6 space-y-3 text-sm text-text-mention leading-relaxed mb-12">
+        <p><strong>Demandez plusieurs devis.</strong> Comparez au moins 2 a 3 cabinets avant de vous engager. Le prix ne doit pas etre le seul critere : la qualite du rapport et l'experience de l'expert sont determinantes.</p>
+        <p><strong>Verifiez ce qui est inclus.</strong> Un devis doit preciser le nombre de visites, le contenu du rapport, le delai de remise et les eventuels supplements (deplacement, sondages).</p>
+        <p><strong>Mefiez-vous des prix trop bas.</strong> Un tarif anormalement bas (moins de 500 euros pour une expertise complete) peut indiquer un manque de rigueur ou un rapport insuffisant.</p>
+        <p><strong>Privilege l'expertise avant l'achat.</strong> Le cout d'une assistance achat (640 a 1 200 euros) est derisoire par rapport au risque de decouvrir des vices caches apres la signature.</p>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="bg-france-blue text-white p-8 text-center">
+      <h2 class="text-lg font-extrabold mb-3">Comparez les experts de votre ville</h2>
+      <p class="text-blue-100 text-sm mb-6">Tarifs, notes et specialites des cabinets pres de chez vous.</p>
+      <a href="/experts/" class="bg-white text-france-blue font-bold py-3 px-6 text-sm transition-colors hover:bg-blue-50 inline-flex items-center gap-2">
+        Consulter l'annuaire
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</Layout>
