@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SearchBar from '../components/SearchBar.astro';
+import FranceMap from '../components/FranceMap.astro';
 
 const title = "Experts Batiment France - Guide de reference et classement 2026";
 const description = "Comparez les meilleurs experts en batiment en France. Classement 2026, evaluations et tarifs pour choisir le bon expert pour votre projet.";
@@ -23,39 +24,48 @@ const schema = {
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </Fragment>
 
-  <!-- Hero style DSFR -->
-  <section class="bg-france-blue text-white py-14 md:py-20">
-    <div class="max-w-4xl mx-auto px-4">
-      <p class="text-sm uppercase tracking-wide text-blue-200 mb-3">Guide de reference</p>
-      <h1 class="text-3xl md:text-[2.75rem] font-extrabold leading-tight mb-6">
-        Trouvez un expert en batiment<br/>pres de chez vous
-      </h1>
-      <p class="text-lg text-blue-100 mb-8 max-w-2xl">
-        Comparez les cabinets d'expertise sur l'ensemble du territoire francais. Classement, evaluations et grille tarifaire actualises en 2026.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-3">
-        <a href="/experts/" class="bg-white text-france-blue font-bold py-3 px-6 text-sm transition-colors hover:bg-blue-50 inline-flex items-center gap-2">
-          Consulter l'annuaire
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
-        </a>
-        <a href="/guide/" class="border border-white/50 text-white font-bold py-3 px-6 text-sm transition-colors hover:bg-white/10 inline-flex items-center gap-2">
-          Lire le guide
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
-        </a>
+  <!-- Hero — fond blanc, sobre -->
+  <section class="bg-white border-b border-border py-12 md:py-16">
+    <div class="max-w-5xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <p class="text-xs uppercase tracking-wide text-france-blue font-bold mb-3 flex items-center gap-2">
+          <span class="w-8 h-[2px] bg-france-red inline-block"></span>
+          Guide de reference
+        </p>
+        <h1 class="text-3xl md:text-4xl font-extrabold leading-tight mb-5 text-text">
+          Trouvez un expert en batiment pres de chez vous
+        </h1>
+        <p class="text-base text-text-light mb-8 leading-relaxed">
+          Comparez les cabinets d'expertise sur l'ensemble du territoire. Classement, evaluations et grille tarifaire actualises en 2026.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="/experts/" class="bg-france-blue text-white font-bold py-3 px-6 text-sm transition-colors hover:bg-primary-light inline-flex items-center gap-2">
+            Consulter l'annuaire
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+          </a>
+          <a href="/guide/" class="border border-border text-text font-bold py-3 px-6 text-sm transition-colors hover:border-france-blue hover:text-france-blue inline-flex items-center gap-2">
+            Lire le guide
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+      <!-- Carte de France -->
+      <div class="hidden md:block">
+        <FranceMap />
       </div>
     </div>
   </section>
 
   <!-- Barre de recherche -->
-  <div class="max-w-4xl mx-auto px-4 -mt-8 relative z-10">
+  <div class="max-w-5xl mx-auto px-4 -mt-6 relative z-10">
     <SearchBar />
   </div>
 
-  <!-- Chiffres cles style DSFR tuiles -->
-  <section class="max-w-5xl mx-auto px-4 py-16">
-    <h2 class="text-2xl font-extrabold mb-2">L'expertise batiment en France</h2>
-    <p class="text-text-light mb-8">Donnees actualisees — Aout 2026</p>
-    <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-px bg-border">
+  <!-- Chiffres cles -->
+  <section class="max-w-5xl mx-auto px-4 py-14">
+    <h2 class="text-xl font-extrabold mb-2">L'expertise batiment en France</h2>
+    <p class="text-text-light text-sm mb-8">Donnees actualisees — Aout 2026</p>
+    <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-px bg-border border border-border">
       <div class="bg-white p-6">
         <p class="text-3xl font-extrabold text-france-blue">200+</p>
         <p class="text-sm text-text-light mt-1">Cabinets recenses</p>
@@ -79,7 +89,7 @@ const schema = {
   <section class="bg-white border-t border-b border-border">
     <div class="max-w-5xl mx-auto px-4 py-14">
       <div class="max-w-3xl">
-        <h2 class="text-2xl font-extrabold mb-6">Qu'est-ce qu'un expert en batiment ?</h2>
+        <h2 class="text-xl font-extrabold mb-6">Qu'est-ce qu'un expert en batiment ?</h2>
         <p class="text-base text-text-mention mb-4 leading-relaxed">
           Un expert en batiment est un professionnel independant qui analyse l'etat d'un bien immobilier. Il intervient pour diagnostiquer des desordres (fissures, humidite, malfacons), assister lors d'un achat immobilier, ou realiser une contre-expertise apres un sinistre.
         </p>
@@ -93,12 +103,12 @@ const schema = {
     </div>
   </section>
 
-  <!-- Types d'expertise — tuiles DSFR -->
+  <!-- Types d'expertise -->
   <section class="max-w-5xl mx-auto px-4 py-14">
-    <h2 class="text-2xl font-extrabold mb-2">Quand faire appel a un expert ?</h2>
-    <p class="text-text-light mb-8">Les principales situations necessitant une expertise</p>
+    <h2 class="text-xl font-extrabold mb-2">Quand faire appel a un expert ?</h2>
+    <p class="text-text-light text-sm mb-8">Les principales situations necessitant une expertise</p>
     <div class="grid md:grid-cols-2 gap-4">
-      <div class="bg-white border-l-4 border-l-france-blue p-6 border border-border">
+      <div class="bg-white border-l-4 border-l-france-red p-6 border border-border">
         <h3 class="font-bold text-base mb-2">Fissures et desordres structurels</h3>
         <p class="text-sm text-text-light leading-relaxed">Fissures en facade, murs porteurs, fondations. L'expert determine l'origine, la gravite et les solutions de reparation.</p>
       </div>
@@ -110,17 +120,55 @@ const schema = {
         <h3 class="font-bold text-base mb-2">Assistance achat immobilier</h3>
         <p class="text-sm text-text-light leading-relaxed">Visite technique avant achat pour identifier les vices caches et evaluer le cout des travaux necessaires.</p>
       </div>
-      <div class="bg-white border-l-4 border-l-france-blue p-6 border border-border">
+      <div class="bg-white border-l-4 border-l-france-red p-6 border border-border">
         <h3 class="font-bold text-base mb-2">Malfacons et litiges construction</h3>
         <p class="text-sm text-text-light leading-relaxed">Contre-expertise, assistance CCMI, reception de chantier. L'expert defend vos interets face aux constructeurs.</p>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="bg-france-blue text-white py-12">
+  <!-- Criteres de classement -->
+  <section class="bg-white border-t border-b border-border">
+    <div class="max-w-5xl mx-auto px-4 py-14">
+      <h2 class="text-xl font-extrabold mb-2">Comment sont evalues les experts ?</h2>
+      <p class="text-text-light text-sm mb-8">Notre classement repose sur 5 criteres objectifs, ponderes selon leur importance pour le consommateur</p>
+      <div class="grid md:grid-cols-5 gap-px bg-border border border-border">
+        <div class="bg-white p-5">
+          <p class="text-2xl font-extrabold text-france-blue mb-1">30%</p>
+          <p class="text-sm font-bold mb-1">Evaluations clients</p>
+          <p class="text-xs text-text-light leading-relaxed">Note moyenne Google et nombre d'avis verifies sur les 12 derniers mois.</p>
+        </div>
+        <div class="bg-white p-5">
+          <p class="text-2xl font-extrabold text-france-blue mb-1">25%</p>
+          <p class="text-sm font-bold mb-1">Qualifications</p>
+          <p class="text-xs text-text-light leading-relaxed">Diplomes, certifications professionnelles, affiliations a des organismes reconnus.</p>
+        </div>
+        <div class="bg-white p-5">
+          <p class="text-2xl font-extrabold text-france-blue mb-1">20%</p>
+          <p class="text-sm font-bold mb-1">Experience</p>
+          <p class="text-xs text-text-light leading-relaxed">Anciennete, nombre de missions realisees, diversite des types d'expertise.</p>
+        </div>
+        <div class="bg-white p-5">
+          <p class="text-2xl font-extrabold text-france-blue mb-1">15%</p>
+          <p class="text-sm font-bold mb-1">Transparence tarifaire</p>
+          <p class="text-xs text-text-light leading-relaxed">Clarte des devis, absence de frais caches, rapport qualite-prix constate.</p>
+        </div>
+        <div class="bg-white p-5">
+          <p class="text-2xl font-extrabold text-france-blue mb-1">10%</p>
+          <p class="text-sm font-bold mb-1">Couverture</p>
+          <p class="text-xs text-text-light leading-relaxed">Zone d'intervention, delais de prise en charge, disponibilite geographique.</p>
+        </div>
+      </div>
+      <p class="text-xs text-text-light mt-4">
+        <a href="/methodologie/" class="text-france-blue underline underline-offset-2 hover:text-accent">Consulter la methodologie complete</a> — Derniere mise a jour : aout 2026
+      </p>
+    </div>
+  </section>
+
+  <!-- CTA sobre -->
+  <section class="bg-france-blue text-white py-10">
     <div class="max-w-3xl mx-auto px-4 text-center">
-      <h2 class="text-xl font-extrabold mb-3">Consultez le classement des experts de votre region</h2>
+      <h2 class="text-lg font-extrabold mb-3">Consultez le classement des experts de votre region</h2>
       <p class="text-blue-100 mb-6 text-sm">Classement actualise en 2026 selon 5 criteres objectifs.</p>
       <a href="/classement/" class="bg-white text-france-blue font-bold py-3 px-6 text-sm transition-colors hover:bg-blue-50 inline-flex items-center gap-2">
         Voir le classement 2026

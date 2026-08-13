@@ -1,0 +1,60 @@
+---
+import villes from '../data/villes.json';
+
+// Coordonnees approximatives des villes sur une carte France 300x320
+const coords: Record<string, { x: number; y: number }> = {
+  paris: { x: 152, y: 95 },
+  lyon: { x: 185, y: 195 },
+  marseille: { x: 185, y: 265 },
+  toulouse: { x: 115, y: 255 },
+  bordeaux: { x: 80, y: 215 },
+  nantes: { x: 65, y: 145 },
+  strasbourg: { x: 240, y: 85 },
+  montpellier: { x: 160, y: 255 },
+  nice: { x: 235, y: 250 },
+  rennes: { x: 72, y: 110 },
+};
+---
+
+<div class="relative">
+  <svg viewBox="0 0 300 320" class="w-full max-w-sm mx-auto" xmlns="http://www.w3.org/2000/svg">
+    <!-- Silhouette France simplifiee -->
+    <path
+      d="M72,18 L95,8 L130,15 L155,5 L178,12 L205,8 L235,25 L252,45 L258,72 L248,85 L255,105 L242,125 L250,145 L238,165 L245,185 L235,210 L248,235 L238,255 L220,260 L205,275 L185,280 L170,295 L145,298 L125,290 L108,275 L95,268 L82,255 L70,238 L58,225 L48,205 L42,185 L35,165 L32,145 L38,125 L45,108 L52,92 L55,72 L58,52 L65,35 Z"
+      fill="#f0f4f8"
+      stroke="#dce3ed"
+      stroke-width="1.5"
+    />
+
+    <!-- Corse -->
+    <path
+      d="M262,265 L265,258 L270,252 L272,260 L270,272 L268,282 L264,288 L260,280 L262,270 Z"
+      fill="#f0f4f8"
+      stroke="#dce3ed"
+      stroke-width="1.5"
+    />
+
+    <!-- Points des villes -->
+    {villes.map((v) => {
+      const c = coords[v.slug];
+      if (!c) return null;
+      const isRecommande = v.experts.find((e: any) => e.recommande);
+      const note = isRecommande?.note || 0;
+      return (
+        <a href={`/experts/${v.slug}/`}>
+          <!-- Halo -->
+          <circle cx={c.x} cy={c.y} r="12" fill="#000091" opacity="0.08" />
+          <!-- Point -->
+          <circle cx={c.x} cy={c.y} r="5" fill="#000091" stroke="white" stroke-width="1.5" class="hover:fill-[#e1000f] transition-colors cursor-pointer" />
+          <!-- Label -->
+          <text
+            x={c.x}
+            y={c.y - 10}
+            text-anchor="middle"
+            class="text-[9px] font-bold fill-[#1a1a2e]"
+          >{v.nom}</text>
+        </a>
+      );
+    })}
+  </svg>
+</div>

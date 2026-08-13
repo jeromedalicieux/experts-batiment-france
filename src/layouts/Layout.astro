@@ -38,23 +38,37 @@ const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).href;
 </head>
 <body class="bg-bg text-text font-sans antialiased min-h-screen flex flex-col">
 
-  <!-- Header style DSFR -->
+  <!-- Bande tricolore fine en haut -->
+  <div class="h-1.5 flex">
+    <div class="flex-1 bg-france-blue"></div>
+    <div class="flex-1 bg-white"></div>
+    <div class="flex-1 bg-france-red"></div>
+  </div>
+
   <header class="bg-white border-b border-border">
-    <!-- Bandeau superieur -->
-    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-4">
-        <!-- Drapeau -->
-        <div class="flex items-center gap-0 h-10 w-5 overflow-hidden rounded-sm">
-          <div class="w-[7px] h-full bg-france-blue"></div>
-          <div class="w-[6px] h-full bg-white border-y border-border"></div>
-          <div class="w-[7px] h-full bg-france-red"></div>
+    <div class="max-w-5xl mx-auto px-4 py-5 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3 group">
+        <!-- Logo : hexagone France stylise -->
+        <div class="relative w-10 h-10 flex items-center justify-center">
+          <svg viewBox="0 0 40 40" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg">
+            <!-- Hexagone (forme de la France) -->
+            <polygon points="20,2 36,10 38,28 28,38 12,38 2,28 4,10" fill="none" stroke="#000091" stroke-width="2"/>
+            <!-- Bandes tricolores a l'interieur -->
+            <clipPath id="hex-clip">
+              <polygon points="20,2 36,10 38,28 28,38 12,38 2,28 4,10"/>
+            </clipPath>
+            <g clip-path="url(#hex-clip)">
+              <rect x="0" y="0" width="14" height="40" fill="#000091" opacity="0.15"/>
+              <rect x="14" y="0" width="12" height="40" fill="#fff"/>
+              <rect x="26" y="0" width="14" height="40" fill="#e1000f" opacity="0.15"/>
+            </g>
+            <!-- Lettre EBF -->
+            <text x="20" y="25" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="14" fill="#000091">EBF</text>
+          </svg>
         </div>
-        <!-- Separateur vertical -->
-        <div class="h-10 w-px bg-border"></div>
-        <!-- Nom du service -->
         <div class="flex flex-col">
-          <span class="text-lg font-extrabold text-france-blue leading-tight">Experts Batiment France</span>
-          <span class="text-[13px] text-text-light leading-tight">Guide de reference de l'expertise en batiment</span>
+          <span class="text-base font-extrabold text-text leading-tight group-hover:text-france-blue transition-colors">Experts Batiment France</span>
+          <span class="text-[12px] text-text-light leading-tight">Guide de reference — expertise en batiment</span>
         </div>
       </a>
       <button id="menu-toggle" class="md:hidden text-text" aria-label="Menu">
@@ -64,14 +78,14 @@ const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).href;
       </button>
     </div>
     <!-- Navigation -->
-    <nav class="border-t border-border bg-white">
+    <nav class="border-t border-border">
       <div class="max-w-5xl mx-auto px-4">
         <ul class="hidden md:flex gap-0 text-sm font-medium">
-          <li><a href="/guide/" class="block py-3 px-4 hover:bg-france-blue hover:text-white transition-colors border-b-2 border-transparent hover:border-france-blue">Guide</a></li>
-          <li><a href="/classement/" class="block py-3 px-4 hover:bg-france-blue hover:text-white transition-colors border-b-2 border-transparent hover:border-france-blue">Classement 2026</a></li>
-          <li><a href="/tarifs/" class="block py-3 px-4 hover:bg-france-blue hover:text-white transition-colors border-b-2 border-transparent hover:border-france-blue">Tarifs</a></li>
-          <li><a href="/experts/" class="block py-3 px-4 hover:bg-france-blue hover:text-white transition-colors border-b-2 border-transparent hover:border-france-blue">Annuaire</a></li>
-          <li><a href="/methodologie/" class="block py-3 px-4 hover:bg-france-blue hover:text-white transition-colors border-b-2 border-transparent hover:border-france-blue">Methodologie</a></li>
+          <li><a href="/guide/" class="block py-3 px-4 text-text-light hover:text-france-blue transition-colors border-b-2 border-transparent hover:border-france-blue">Guide</a></li>
+          <li><a href="/classement/" class="block py-3 px-4 text-text-light hover:text-france-blue transition-colors border-b-2 border-transparent hover:border-france-blue">Classement 2026</a></li>
+          <li><a href="/tarifs/" class="block py-3 px-4 text-text-light hover:text-france-blue transition-colors border-b-2 border-transparent hover:border-france-blue">Tarifs</a></li>
+          <li><a href="/experts/" class="block py-3 px-4 text-text-light hover:text-france-blue transition-colors border-b-2 border-transparent hover:border-france-blue">Annuaire</a></li>
+          <li><a href="/methodologie/" class="block py-3 px-4 text-text-light hover:text-france-blue transition-colors border-b-2 border-transparent hover:border-france-blue">Methodologie</a></li>
         </ul>
       </div>
     </nav>
@@ -91,18 +105,24 @@ const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).href;
     <slot />
   </main>
 
-  <!-- Footer style DSFR -->
-  <footer class="bg-france-dark text-white mt-16">
+  <footer class="bg-[#161616] text-white mt-16">
+    <!-- Bande tricolore avant footer -->
+    <div class="h-1 flex">
+      <div class="flex-1 bg-france-blue"></div>
+      <div class="flex-1 bg-white"></div>
+      <div class="flex-1 bg-france-red"></div>
+    </div>
     <div class="max-w-5xl mx-auto px-4 py-10">
       <div class="grid md:grid-cols-4 gap-8 mb-8">
         <div>
-          <div class="flex items-center gap-0 h-6 w-4 overflow-hidden rounded-sm mb-2">
-            <div class="w-[5px] h-full bg-france-blue"></div>
-            <div class="w-[4px] h-full bg-white"></div>
-            <div class="w-[5px] h-full bg-france-red"></div>
+          <div class="flex items-center gap-2 mb-3">
+            <svg viewBox="0 0 40 40" class="w-7 h-7" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="20,2 36,10 38,28 28,38 12,38 2,28 4,10" fill="none" stroke="white" stroke-width="1.5" opacity="0.5"/>
+              <text x="20" y="25" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="14" fill="white" opacity="0.7">EBF</text>
+            </svg>
+            <span class="text-sm font-bold">Experts Batiment France</span>
           </div>
-          <p class="text-sm font-bold mb-3">Experts Batiment France</p>
-          <p class="text-xs text-gray-400 leading-relaxed">Le service de reference pour comparer les experts en batiment sur l'ensemble du territoire.</p>
+          <p class="text-xs text-gray-400 leading-relaxed">Guide de reference pour comparer les experts en batiment sur l'ensemble du territoire francais.</p>
         </div>
         <div>
           <h3 class="text-xs uppercase tracking-wide font-bold mb-3 text-gray-300">Naviguer</h3>
