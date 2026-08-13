@@ -4,7 +4,7 @@ import SearchBar from '../../components/SearchBar.astro';
 import villes from '../../data/villes.json';
 
 const title = "Annuaire des experts en batiment par ville - France 2026";
-const description = "Trouvez un expert en batiment dans votre ville. Annuaire complet avec notes, avis et tarifs pour plus de 10 villes en France.";
+const description = "Trouvez un expert en batiment dans votre ville. Annuaire complet avec notes, evaluations et tarifs pour plus de 10 villes en France.";
 
 const regions = villes.reduce((acc, v) => {
   if (!acc[v.region]) acc[v.region] = [];
@@ -14,27 +14,29 @@ const regions = villes.reduce((acc, v) => {
 ---
 
 <Layout title={title} description={description}>
-  <section class="bg-primary text-white py-16">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <h1 class="text-3xl md:text-4xl font-bold mb-4">Annuaire des experts en batiment en France</h1>
-      <p class="text-lg text-gray-200">Comparez les experts de votre ville : notes Google, specialites et tarifs.</p>
+  <section class="bg-france-blue text-white py-12">
+    <div class="max-w-5xl mx-auto px-4">
+      <p class="text-sm uppercase tracking-wide text-blue-200 mb-2">Annuaire</p>
+      <h1 class="text-2xl md:text-3xl font-extrabold mb-3">Experts en batiment en France</h1>
+      <p class="text-blue-100">Comparez les experts de votre ville : evaluations, specialites et tarifs.</p>
     </div>
   </section>
 
-  <div class="max-w-4xl mx-auto px-4">
+  <div class="max-w-5xl mx-auto px-4 -mt-6 relative z-10">
     <SearchBar />
   </div>
 
-  <section class="max-w-4xl mx-auto px-4 py-16">
-    <h2 class="text-2xl font-bold mb-8">Toutes les villes couvertes</h2>
+  <section class="max-w-5xl mx-auto px-4 py-14">
+    <h2 class="text-xl font-extrabold mb-2">Toutes les villes couvertes</h2>
+    <p class="text-text-light text-sm mb-8">Selectionnez une ville pour consulter le classement des experts</p>
 
     {Object.entries(regions).map(([region, villesRegion]) => (
       <div class="mb-10">
-        <h3 class="text-lg font-bold text-primary mb-4">{region}</h3>
-        <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+        <h3 class="text-sm font-bold uppercase tracking-wide text-france-blue mb-4 border-b-2 border-france-blue pb-2 inline-block">{region}</h3>
+        <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
           {villesRegion.map((v) => (
-            <a href={`/experts/${v.slug}/`} class="border border-border rounded-lg p-4 hover:border-primary hover:shadow-md transition-all">
-              <p class="font-bold">{v.nom}</p>
+            <a href={`/experts/${v.slug}/`} class="bg-white border border-border p-4 hover:border-france-blue transition-all group">
+              <p class="font-bold group-hover:text-france-blue transition-colors">{v.nom}</p>
               <p class="text-sm text-text-light">{v.experts.length} experts recenses</p>
               <p class="text-sm text-text-light">{v.tarif_min} - {v.tarif_max} &euro;</p>
             </a>
@@ -44,12 +46,13 @@ const regions = villes.reduce((acc, v) => {
     ))}
   </section>
 
-  <section class="bg-bg-alt py-16">
+  <section class="bg-white border-t border-border py-12">
     <div class="max-w-3xl mx-auto px-4 text-center">
-      <h2 class="text-2xl font-bold mb-4">Votre ville n'est pas listee ?</h2>
-      <p class="text-text-light mb-6">Nous enrichissons regulierement notre annuaire. Contactez-nous pour ajouter votre ville ou votre cabinet d'expertise.</p>
-      <a href="/contact/" class="bg-primary hover:bg-primary-light text-white font-bold py-3 px-8 rounded-lg transition-colors inline-block">
+      <h2 class="text-xl font-extrabold mb-3">Votre ville n'est pas listee ?</h2>
+      <p class="text-text-light text-sm mb-6">Nous enrichissons regulierement notre annuaire. Contactez-nous pour ajouter votre ville ou votre cabinet d'expertise.</p>
+      <a href="/contact/" class="bg-france-blue text-white font-bold py-3 px-6 text-sm transition-colors hover:bg-primary-light inline-flex items-center gap-2">
         Nous contacter
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
       </a>
     </div>
   </section>

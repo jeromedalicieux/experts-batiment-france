@@ -36,82 +36,106 @@ const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).href;
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <slot name="head" />
 </head>
-<body class="bg-bg text-text font-sans antialiased">
-  <!-- Bande tricolore -->
-  <div class="h-1 flex">
-    <div class="flex-1 bg-[#002654]"></div>
-    <div class="flex-1 bg-white"></div>
-    <div class="flex-1 bg-accent"></div>
-  </div>
+<body class="bg-bg text-text font-sans antialiased min-h-screen flex flex-col">
 
-  <header class="bg-primary text-white">
-    <nav class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-3">
-        <div class="flex flex-col items-center leading-none">
-          <span class="text-[10px] uppercase tracking-[0.2em] text-gray-300">Republique Francaise</span>
-          <span class="text-xl font-extrabold tracking-tight">Experts Batiment</span>
-          <span class="text-[10px] uppercase tracking-[0.2em] text-accent">France</span>
+  <!-- Header style DSFR -->
+  <header class="bg-white border-b border-border">
+    <!-- Bandeau superieur -->
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-4">
+        <!-- Drapeau -->
+        <div class="flex items-center gap-0 h-10 w-5 overflow-hidden rounded-sm">
+          <div class="w-[7px] h-full bg-france-blue"></div>
+          <div class="w-[6px] h-full bg-white border-y border-border"></div>
+          <div class="w-[7px] h-full bg-france-red"></div>
+        </div>
+        <!-- Separateur vertical -->
+        <div class="h-10 w-px bg-border"></div>
+        <!-- Nom du service -->
+        <div class="flex flex-col">
+          <span class="text-lg font-extrabold text-france-blue leading-tight">Experts Batiment France</span>
+          <span class="text-[13px] text-text-light leading-tight">Guide de reference de l'expertise en batiment</span>
         </div>
       </a>
-      <ul class="hidden md:flex gap-6 text-sm font-medium">
-        <li><a href="/guide/" class="hover:text-accent transition-colors">Guide</a></li>
-        <li><a href="/classement/" class="hover:text-accent transition-colors">Classement 2026</a></li>
-        <li><a href="/tarifs/" class="hover:text-accent transition-colors">Tarifs</a></li>
-        <li><a href="/experts/" class="hover:text-accent transition-colors">Annuaire</a></li>
-      </ul>
-      <button id="menu-toggle" class="md:hidden text-white" aria-label="Menu">
+      <button id="menu-toggle" class="md:hidden text-text" aria-label="Menu">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
       </button>
+    </div>
+    <!-- Navigation -->
+    <nav class="border-t border-border bg-white">
+      <div class="max-w-5xl mx-auto px-4">
+        <ul class="hidden md:flex gap-0 text-sm font-medium">
+          <li><a href="/guide/" class="block py-3 px-4 hover:bg-france-blue hover:text-white transition-colors border-b-2 border-transparent hover:border-france-blue">Guide</a></li>
+          <li><a href="/classement/" class="block py-3 px-4 hover:bg-france-blue hover:text-white transition-colors border-b-2 border-transparent hover:border-france-blue">Classement 2026</a></li>
+          <li><a href="/tarifs/" class="block py-3 px-4 hover:bg-france-blue hover:text-white transition-colors border-b-2 border-transparent hover:border-france-blue">Tarifs</a></li>
+          <li><a href="/experts/" class="block py-3 px-4 hover:bg-france-blue hover:text-white transition-colors border-b-2 border-transparent hover:border-france-blue">Annuaire</a></li>
+          <li><a href="/methodologie/" class="block py-3 px-4 hover:bg-france-blue hover:text-white transition-colors border-b-2 border-transparent hover:border-france-blue">Methodologie</a></li>
+        </ul>
+      </div>
     </nav>
-    <div id="mobile-menu" class="hidden md:hidden px-4 pb-4">
-      <ul class="flex flex-col gap-3 text-sm font-medium">
-        <li><a href="/guide/" class="hover:text-accent transition-colors">Guide</a></li>
-        <li><a href="/classement/" class="hover:text-accent transition-colors">Classement 2026</a></li>
-        <li><a href="/tarifs/" class="hover:text-accent transition-colors">Tarifs</a></li>
-        <li><a href="/experts/" class="hover:text-accent transition-colors">Annuaire</a></li>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-white">
+      <ul class="flex flex-col text-sm font-medium">
+        <li><a href="/guide/" class="block py-3 px-4 hover:bg-bg border-b border-border">Guide</a></li>
+        <li><a href="/classement/" class="block py-3 px-4 hover:bg-bg border-b border-border">Classement 2026</a></li>
+        <li><a href="/tarifs/" class="block py-3 px-4 hover:bg-bg border-b border-border">Tarifs</a></li>
+        <li><a href="/experts/" class="block py-3 px-4 hover:bg-bg border-b border-border">Annuaire</a></li>
+        <li><a href="/methodologie/" class="block py-3 px-4 hover:bg-bg">Methodologie</a></li>
       </ul>
     </div>
   </header>
 
-  <main>
+  <main class="flex-1">
     <slot />
   </main>
 
-  <footer class="bg-primary text-white mt-16">
-    <div class="max-w-6xl mx-auto px-4 py-12">
-      <div class="grid md:grid-cols-3 gap-8">
+  <!-- Footer style DSFR -->
+  <footer class="bg-france-dark text-white mt-16">
+    <div class="max-w-5xl mx-auto px-4 py-10">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
         <div>
-          <p class="text-[10px] uppercase tracking-[0.2em] text-gray-400 mb-1">Republique Francaise</p>
-          <h3 class="font-extrabold text-lg mb-3">Experts Batiment France</h3>
-          <p class="text-sm text-gray-300">Guide independant de reference pour l'expertise en batiment. Classements, evaluations et tarifs actualises en 2026.</p>
+          <div class="flex items-center gap-0 h-6 w-4 overflow-hidden rounded-sm mb-2">
+            <div class="w-[5px] h-full bg-france-blue"></div>
+            <div class="w-[4px] h-full bg-white"></div>
+            <div class="w-[5px] h-full bg-france-red"></div>
+          </div>
+          <p class="text-sm font-bold mb-3">Experts Batiment France</p>
+          <p class="text-xs text-gray-400 leading-relaxed">Le service de reference pour comparer les experts en batiment sur l'ensemble du territoire.</p>
         </div>
         <div>
-          <h3 class="font-bold text-lg mb-3">Ressources</h3>
-          <ul class="text-sm text-gray-300 space-y-2">
-            <li><a href="/guide/" class="hover:text-accent transition-colors">Guide complet</a></li>
-            <li><a href="/classement/" class="hover:text-accent transition-colors">Classement 2026</a></li>
-            <li><a href="/tarifs/" class="hover:text-accent transition-colors">Grille tarifaire</a></li>
-            <li><a href="/experts/" class="hover:text-accent transition-colors">Annuaire experts</a></li>
+          <h3 class="text-xs uppercase tracking-wide font-bold mb-3 text-gray-300">Naviguer</h3>
+          <ul class="text-sm text-gray-400 space-y-2">
+            <li><a href="/guide/" class="hover:text-white transition-colors">Guide complet</a></li>
+            <li><a href="/classement/" class="hover:text-white transition-colors">Classement 2026</a></li>
+            <li><a href="/tarifs/" class="hover:text-white transition-colors">Grille tarifaire</a></li>
+            <li><a href="/experts/" class="hover:text-white transition-colors">Annuaire experts</a></li>
           </ul>
         </div>
         <div>
-          <h3 class="font-bold text-lg mb-3">Informations</h3>
-          <ul class="text-sm text-gray-300 space-y-2">
-            <li><a href="/methodologie/" class="hover:text-accent transition-colors">Notre methodologie</a></li>
-            <li><a href="/mentions-legales/" class="hover:text-accent transition-colors">Mentions legales</a></li>
-            <li><a href="/contact/" class="hover:text-accent transition-colors">Contact</a></li>
+          <h3 class="text-xs uppercase tracking-wide font-bold mb-3 text-gray-300">Informations</h3>
+          <ul class="text-sm text-gray-400 space-y-2">
+            <li><a href="/methodologie/" class="hover:text-white transition-colors">Methodologie</a></li>
+            <li><a href="/mentions-legales/" class="hover:text-white transition-colors">Mentions legales</a></li>
+            <li><a href="/contact/" class="hover:text-white transition-colors">Contact</a></li>
+            <li><a href="/accessibilite/" class="hover:text-white transition-colors">Accessibilite</a></li>
           </ul>
+        </div>
+        <div>
+          <h3 class="text-xs uppercase tracking-wide font-bold mb-3 text-gray-300">A propos</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">Ce site recense les cabinets d'expertise en batiment en France et propose un classement fonde sur des criteres objectifs et transparents.</p>
         </div>
       </div>
-      <div class="flex items-center justify-center gap-4 border-t border-white/20 mt-8 pt-8">
-        <div class="h-4 flex rounded overflow-hidden">
-          <div class="w-4 bg-[#002654]"></div>
-          <div class="w-4 bg-white"></div>
-          <div class="w-4 bg-accent"></div>
+      <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-gray-500">&copy; {new Date().getFullYear()} Experts Batiment France — Tous droits reserves</p>
+        <div class="flex items-center gap-3 text-xs text-gray-500">
+          <a href="/mentions-legales/" class="hover:text-white transition-colors">Mentions legales</a>
+          <span>|</span>
+          <a href="/accessibilite/" class="hover:text-white transition-colors">Accessibilite : non conforme</a>
+          <span>|</span>
+          <a href="/plan-du-site/" class="hover:text-white transition-colors">Plan du site</a>
         </div>
-        <p class="text-sm text-gray-400">&copy; {new Date().getFullYear()} Experts Batiment France. Tous droits reserves.</p>
       </div>
     </div>
   </footer>
