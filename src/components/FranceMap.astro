@@ -1,57 +1,55 @@
 ---
 import villes from '../data/villes.json';
 
-// Coordonnees approximatives des villes sur une carte France 300x320
-const coords: Record<string, { x: number; y: number }> = {
-  paris: { x: 152, y: 95 },
-  lyon: { x: 185, y: 195 },
-  marseille: { x: 185, y: 265 },
-  toulouse: { x: 115, y: 255 },
-  bordeaux: { x: 80, y: 215 },
-  nantes: { x: 65, y: 145 },
-  strasbourg: { x: 240, y: 85 },
-  montpellier: { x: 160, y: 255 },
-  nice: { x: 235, y: 250 },
-  rennes: { x: 72, y: 110 },
+// Coordonnees des villes sur le viewBox 0 0 550 600
+const coords: Record<string, { x: number; y: number; align?: string }> = {
+  paris:       { x: 295, y: 175, align: 'start' },
+  lyon:        { x: 340, y: 365, align: 'start' },
+  marseille:   { x: 340, y: 480, align: 'start' },
+  toulouse:    { x: 195, y: 470, align: 'end' },
+  bordeaux:    { x: 140, y: 390, align: 'end' },
+  nantes:      { x: 120, y: 260, align: 'end' },
+  strasbourg:  { x: 460, y: 165, align: 'start' },
+  montpellier: { x: 290, y: 470, align: 'end' },
+  nice:        { x: 445, y: 450, align: 'start' },
+  rennes:      { x: 130, y: 200, align: 'end' },
 };
 ---
 
 <div class="relative">
-  <svg viewBox="0 0 300 320" class="w-full max-w-sm mx-auto" xmlns="http://www.w3.org/2000/svg">
-    <!-- Silhouette France simplifiee -->
+  <svg viewBox="0 0 550 600" class="w-full max-w-md mx-auto" xmlns="http://www.w3.org/2000/svg">
+    <!-- Contour France metropolitaine -->
     <path
-      d="M72,18 L95,8 L130,15 L155,5 L178,12 L205,8 L235,25 L252,45 L258,72 L248,85 L255,105 L242,125 L250,145 L238,165 L245,185 L235,210 L248,235 L238,255 L220,260 L205,275 L185,280 L170,295 L145,298 L125,290 L108,275 L95,268 L82,255 L70,238 L58,225 L48,205 L42,185 L35,165 L32,145 L38,125 L45,108 L52,92 L55,72 L58,52 L65,35 Z"
+      d="M270,15 L285,10 L310,8 L335,18 L360,12 L380,20 L400,15 L420,25 L445,20 L465,35 L480,55 L490,80 L485,105 L478,130 L470,155 L475,175 L468,195 L460,210 L450,225 L455,245 L448,260 L440,275 L445,290 L438,310 L430,325 L435,340 L428,355 L425,370 L430,385 L438,400 L445,415 L450,430 L455,445 L448,460 L440,470 L430,478 L415,485 L400,490 L385,498 L370,505 L355,515 L340,520 L325,528 L310,530 L295,525 L280,518 L265,510 L250,505 L238,498 L225,488 L210,480 L198,470 L185,458 L175,445 L165,430 L155,415 L148,400 L140,385 L132,370 L125,355 L120,340 L115,325 L112,310 L108,295 L105,280 L102,265 L100,250 L98,235 L100,220 L105,205 L110,190 L118,175 L125,160 L135,145 L145,130 L155,118 L162,105 L170,92 L180,78 L190,65 L200,52 L210,42 L222,32 L235,25 L248,20 Z"
       fill="#f0f4f8"
-      stroke="#dce3ed"
-      stroke-width="1.5"
+      stroke="#c8d3e0"
+      stroke-width="2"
     />
 
     <!-- Corse -->
     <path
-      d="M262,265 L265,258 L270,252 L272,260 L270,272 L268,282 L264,288 L260,280 L262,270 Z"
+      d="M480,480 L485,470 L492,462 L498,458 L502,465 L505,478 L502,492 L498,505 L492,515 L486,520 L482,512 L480,500 L478,490 Z"
       fill="#f0f4f8"
-      stroke="#dce3ed"
-      stroke-width="1.5"
+      stroke="#c8d3e0"
+      stroke-width="2"
     />
 
-    <!-- Points des villes -->
+    <!-- Points et labels des villes -->
     {villes.map((v) => {
       const c = coords[v.slug];
       if (!c) return null;
-      const isRecommande = v.experts.find((e: any) => e.recommande);
-      const note = isRecommande?.note || 0;
+      const labelX = c.align === 'end' ? c.x - 14 : c.x + 14;
+      const anchor = c.align === 'end' ? 'end' : 'start';
       return (
-        <a href={`/experts/${v.slug}/`}>
-          <!-- Halo -->
-          <circle cx={c.x} cy={c.y} r="12" fill="#000091" opacity="0.08" />
-          <!-- Point -->
-          <circle cx={c.x} cy={c.y} r="5" fill="#000091" stroke="white" stroke-width="1.5" class="hover:fill-[#e1000f] transition-colors cursor-pointer" />
-          <!-- Label -->
+        <a href={`/experts/${v.slug}/`} class="group">
+          <circle cx={c.x} cy={c.y} r="16" fill="#000091" opacity="0.06" />
+          <circle cx={c.x} cy={c.y} r="6" fill="#000091" stroke="white" stroke-width="2" class="group-hover:fill-[#e1000f] transition-colors cursor-pointer" />
           <text
-            x={c.x}
-            y={c.y - 10}
-            text-anchor="middle"
-            class="text-[9px] font-bold fill-[#1a1a2e]"
+            x={labelX}
+            y={c.y + 4}
+            text-anchor={anchor}
+            class="text-[13px] font-semibold fill-[#1a1a2e] group-hover:fill-[#000091] transition-colors pointer-events-none"
+            style="font-family: Inter, system-ui, sans-serif;"
           >{v.nom}</text>
         </a>
       );
