@@ -1,0 +1,139 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = "Inscription Expert - Rejoignez l'annuaire Experts Batiment France";
+const description = "Vous etes expert en batiment ? Inscrivez votre cabinet dans notre annuaire de reference. Evaluation gratuite selon nos 7 criteres objectifs.";
+
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.experts-batiment-france.fr/" },
+    { "@type": "ListItem", "position": 2, "name": "Inscription expert" }
+  ]
+};
+---
+
+<Layout title={title} description={description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
+  </Fragment>
+
+  <section class="bg-france-blue text-white py-10">
+    <div class="max-w-5xl mx-auto px-4">
+      <nav class="text-sm text-blue-200 mb-4" aria-label="Fil d'Ariane">
+        <a href="/" class="hover:text-white">Accueil</a>
+        <span class="mx-1">&rsaquo;</span>
+        <span class="text-white">Inscription expert</span>
+      </nav>
+      <h1 class="text-2xl md:text-3xl font-extrabold mb-2">Inscrivez votre cabinet d'expertise</h1>
+      <p class="text-blue-100">Rejoignez l'annuaire de reference des experts en batiment en France.</p>
+    </div>
+  </section>
+
+  <div class="max-w-5xl mx-auto px-4 py-10">
+    <div class="grid md:grid-cols-3 gap-10">
+
+      <!-- Formulaire -->
+      <div class="md:col-span-2">
+
+        <div class="bg-white border-l-4 border-l-france-blue p-5 mb-8 border border-border">
+          <p class="text-sm leading-relaxed">
+            <strong>Comment ca marche ?</strong> Remplissez le formulaire ci-dessous avec les informations de votre cabinet. Notre equipe verifie vos informations (assurance RC Pro, SIRET, qualifications) et vous integre au classement sous 5 jours ouvrables. <strong>L'inscription est gratuite.</strong>
+          </p>
+        </div>
+
+        <!-- Tally embed — remplacer TALLY_INSCRIPTION_ID par l'ID reel -->
+        <div class="bg-white border border-border p-1">
+          <iframe
+            data-tally-src="https://tally.so/embed/TALLY_INSCRIPTION_ID?alignLeft=1&hideTitle=1&transparentBackground=1"
+            loading="lazy"
+            width="100%"
+            height="900"
+            frameborder="0"
+            marginheight="0"
+            marginwidth="0"
+            title="Inscription expert en batiment"
+            style="border: none;"
+          ></iframe>
+        </div>
+
+        <p class="text-xs text-text-light mt-4">
+          Inscription gratuite. Vos informations sont verifiees avant publication. <a href="/mentions-legales/" class="text-france-blue underline underline-offset-2">Mentions legales</a>
+        </p>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="space-y-6">
+        <div class="bg-white border border-border p-6">
+          <div class="flex items-center gap-2 mb-3">
+            <svg class="w-5 h-5 text-france-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <h2 class="text-sm font-extrabold uppercase tracking-wide text-france-blue">Gratuit</h2>
+          </div>
+          <p class="text-sm text-text-light leading-relaxed">L'inscription a l'annuaire est entierement gratuite. Aucun abonnement, aucune commission.</p>
+        </div>
+
+        <div class="bg-white border border-border p-6">
+          <div class="flex items-center gap-2 mb-3">
+            <svg class="w-5 h-5 text-france-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            <h2 class="text-sm font-extrabold uppercase tracking-wide text-france-blue">Verification</h2>
+          </div>
+          <p class="text-sm text-text-light leading-relaxed">Chaque inscription est verifiee : assurance RC Pro, SIRET, qualifications. Seuls les vrais experts independants sont acceptes.</p>
+        </div>
+
+        <div class="bg-white border border-border p-6">
+          <div class="flex items-center gap-2 mb-3">
+            <svg class="w-5 h-5 text-france-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+            <h2 class="text-sm font-extrabold uppercase tracking-wide text-france-blue">Visibilite</h2>
+          </div>
+          <p class="text-sm text-text-light leading-relaxed">Apparaissez dans le classement de votre ville et region. Renforcez votre presence en ligne aupres des particuliers.</p>
+        </div>
+
+        <div class="bg-white border-l-4 border-l-france-red border border-border p-6">
+          <h2 class="text-sm font-extrabold mb-2">Criteres requis</h2>
+          <ul class="text-sm text-text-light space-y-2">
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-france-red shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              <span>Assurance RC Pro en cours de validite</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-france-red shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              <span>Societe immatriculee (SIRET / Kbis)</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-france-red shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              <span>Rapport d'expertise complet et exploitable</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-france-red shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              <span>Minimum 10 avis Google verifies</span>
+            </li>
+          </ul>
+          <p class="text-xs text-text-light mt-3">
+            <a href="/methodologie/" class="text-france-blue underline underline-offset-2">Voir la methodologie complete</a>
+          </p>
+        </div>
+
+        <div class="bg-white border border-border p-6">
+          <h2 class="text-sm font-extrabold mb-2">Informations demandees</h2>
+          <ul class="text-xs text-text-light space-y-1.5">
+            <li>Nom du cabinet</li>
+            <li>Nom du dirigeant / expert principal</li>
+            <li>SIRET</li>
+            <li>Numero d'attestation RC Pro</li>
+            <li>Zone d'intervention (departements)</li>
+            <li>Specialites (fissures, humidite, achat...)</li>
+            <li>Site web</li>
+            <li>Fiche Google Business Profile</li>
+            <li>Grille tarifaire indicative</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<!-- Tally loader -->
+<script>
+  var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function(e){e.src=e.dataset.tallySrc})};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w;s.onload=v;s.onerror=v;d.body.appendChild(s)}
+</script>

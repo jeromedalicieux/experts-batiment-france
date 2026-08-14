@@ -1,6 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect x="0" y="0" width="10.67" height="32" fill="#002654"/>
-  <rect x="10.67" y="0" width="10.67" height="32" fill="#ffffff"/>
-  <rect x="21.33" y="0" width="10.67" height="32" fill="#ED2939"/>
-  <text x="16" y="22" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="16" fill="#002654">E</text>
+  <!-- Hexagone France -->
+  <polygon points="16,1 29,6 31,22 23,30 9,30 1,22 3,6" fill="#000091" />
+  <!-- Bandes tricolores subtiles -->
+  <clipPath id="hc">
+    <polygon points="16,1 29,6 31,22 23,30 9,30 1,22 3,6"/>
+  </clipPath>
+  <g clip-path="url(#hc)">
+    <rect x="0" y="0" width="11" height="32" fill="#000091"/>
+    <rect x="11" y="0" width="10" height="32" fill="#000091" opacity="0.85"/>
+    <rect x="21" y="0" width="11" height="32" fill="#e1000f" opacity="0.3"/>
+  </g>
+  <!-- Lettres EBF -->
+  <text x="16" y="21" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="12" fill="white" letter-spacing="-0.5">EBF</text>
 </svg>
