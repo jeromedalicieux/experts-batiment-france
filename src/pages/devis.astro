@@ -1,0 +1,134 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = "Devis Expertise Batiment Gratuit - Experts Batiment France";
+const description = "Demandez un devis gratuit pour une expertise batiment. Votre demande est transmise au meilleur expert partenaire disponible pres de chez vous.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Demande de devis expertise batiment",
+  "description": "Mise en relation gratuite avec un expert en batiment qualifie et independant.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Experts Batiment France",
+    "url": "https://www.experts-batiment-france.fr"
+  },
+  "areaServed": { "@type": "Country", "name": "France" },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR",
+    "description": "Demande de devis gratuite et sans engagement"
+  }
+};
+
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.experts-batiment-france.fr/" },
+    { "@type": "ListItem", "position": 2, "name": "Devis gratuit" }
+  ]
+};
+---
+
+<Layout title={title} description={description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
+  </Fragment>
+
+  <section class="bg-france-blue text-white py-10">
+    <div class="max-w-5xl mx-auto px-4">
+      <nav class="text-sm text-blue-200 mb-4" aria-label="Fil d'Ariane">
+        <a href="/" class="hover:text-white">Accueil</a>
+        <span class="mx-1">&rsaquo;</span>
+        <span class="text-white">Devis gratuit</span>
+      </nav>
+      <h1 class="text-2xl md:text-3xl font-extrabold mb-2">Demandez un devis gratuit</h1>
+      <p class="text-blue-100">Votre demande est transmise au meilleur expert partenaire disponible pres de chez vous.</p>
+    </div>
+  </section>
+
+  <div class="max-w-5xl mx-auto px-4 py-10">
+    <div class="grid md:grid-cols-3 gap-10">
+
+      <!-- Formulaire Tally -->
+      <div class="md:col-span-2">
+
+        <!-- Encart rassurant -->
+        <div class="bg-white border-l-4 border-l-france-blue p-5 mb-8 border border-border">
+          <p class="text-sm leading-relaxed">
+            <strong>Comment ca marche ?</strong> Decrivez votre besoin ci-dessous. Nous transmettons votre demande a un expert en batiment independant et qualifie, proche de chez vous. Vous recevez un devis detaille sous 48h. <strong>C'est gratuit et sans engagement.</strong>
+          </p>
+        </div>
+
+        <!-- Tally embed — remplacer TALLY_FORM_ID par l'ID reel -->
+        <div class="bg-white border border-border p-1">
+          <iframe
+            data-tally-src="https://tally.so/embed/TALLY_FORM_ID?alignLeft=1&hideTitle=1&transparentBackground=1"
+            loading="lazy"
+            width="100%"
+            height="700"
+            frameborder="0"
+            marginheight="0"
+            marginwidth="0"
+            title="Demande de devis expertise batiment"
+            style="border: none;"
+          ></iframe>
+        </div>
+
+        <p class="text-xs text-text-light mt-4">
+          Gratuit et sans engagement. Vos donnees sont transmises uniquement a l'expert partenaire selectionne. <a href="/mentions-legales/" class="text-france-blue underline underline-offset-2">Mentions legales</a>
+        </p>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="space-y-6">
+        <div class="bg-white border border-border p-6">
+          <div class="flex items-center gap-2 mb-3">
+            <svg class="w-5 h-5 text-france-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <h2 class="text-sm font-extrabold uppercase tracking-wide text-france-blue">100% gratuit</h2>
+          </div>
+          <p class="text-sm text-text-light leading-relaxed">La demande de devis est entierement gratuite. Vous n'avez aucun engagement envers l'expert contacte.</p>
+        </div>
+
+        <div class="bg-white border border-border p-6">
+          <div class="flex items-center gap-2 mb-3">
+            <svg class="w-5 h-5 text-france-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <h2 class="text-sm font-extrabold uppercase tracking-wide text-france-blue">Reponse sous 48h</h2>
+          </div>
+          <p class="text-sm text-text-light leading-relaxed">L'expert partenaire vous recontacte sous 48 heures ouvrables avec un devis detaille.</p>
+        </div>
+
+        <div class="bg-white border border-border p-6">
+          <div class="flex items-center gap-2 mb-3">
+            <svg class="w-5 h-5 text-france-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <h2 class="text-sm font-extrabold uppercase tracking-wide text-france-blue">Expert local</h2>
+          </div>
+          <p class="text-sm text-text-light leading-relaxed">Nous selectionnons un expert independant et qualifie, le plus proche de chez vous.</p>
+        </div>
+
+        <div class="bg-white border border-border p-6">
+          <div class="flex items-center gap-2 mb-3">
+            <svg class="w-5 h-5 text-france-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            <h2 class="text-sm font-extrabold uppercase tracking-wide text-france-blue">Tarifs moyens</h2>
+          </div>
+          <ul class="text-sm text-text-light space-y-1">
+            <li class="flex justify-between"><span>Fissures</span> <span class="font-medium text-text">800 - 1 500 &euro;</span></li>
+            <li class="flex justify-between"><span>Humidite</span> <span class="font-medium text-text">800 - 1 400 &euro;</span></li>
+            <li class="flex justify-between"><span>Avant achat</span> <span class="font-medium text-text">600 - 1 200 &euro;</span></li>
+            <li class="flex justify-between"><span>Malfacons</span> <span class="font-medium text-text">1 000 - 2 500 &euro;</span></li>
+          </ul>
+          <p class="text-xs text-text-light mt-3"><a href="/tarifs/" class="text-france-blue underline underline-offset-2">Voir la grille complete</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<!-- Tally loader -->
+<script>
+  var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function(e){e.src=e.dataset.tallySrc})};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w;s.onload=v;s.onerror=v;d.body.appendChild(s)}
+</script>

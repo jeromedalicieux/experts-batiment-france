@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 
 const title = "Methodologie - Comment nous evaluons les experts en batiment";
-const description = "Decouvrez notre methodologie de classement des experts en batiment en France. 5 criteres objectifs, sources de donnees et processus de verification.";
+const description = "Decouvrez notre methodologie de classement des experts en batiment en France. 7 criteres objectifs dont assurance, societe verifiable et qualite des rapports.";
 ---
 
 <Layout title={title} description={description}>
@@ -16,62 +16,117 @@ const description = "Decouvrez notre methodologie de classement des experts en b
   <div class="max-w-3xl mx-auto px-4 py-12">
     <div class="bg-white border-l-4 border-l-france-blue p-5 mb-10 border border-border">
       <p class="text-base leading-relaxed">
-        Le classement Experts Batiment France repose sur une methodologie transparente et reproductible. Chaque cabinet est evalue selon 5 criteres ponderes, a partir de donnees publiques et verifiables.
+        Le classement Experts Batiment France repose sur une methodologie transparente et reproductible. Chaque cabinet est evalue selon <strong>7 criteres</strong>, dont 3 criteres eliminatoires de fiabilite. Seuls les vrais experts independants sont references.
       </p>
     </div>
 
-    <h2 class="text-lg font-extrabold mb-4">Les 5 criteres d'evaluation</h2>
+    <!-- Critères éliminatoires -->
+    <h2 class="text-lg font-extrabold mb-2">Criteres eliminatoires</h2>
+    <p class="text-sm text-text-light mb-4">Un cabinet ne repondant pas a ces 3 criteres est exclu du classement ou signale comme "non verifie".</p>
+
+    <div class="space-y-4 mb-12">
+      <div class="bg-white border-l-4 border-l-france-red border border-border p-6">
+        <div class="flex items-center gap-3 mb-3">
+          <svg class="w-6 h-6 text-france-red shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          <h3 class="font-bold">Assurance responsabilite civile professionnelle</h3>
+        </div>
+        <p class="text-sm text-text-light leading-relaxed">L'expert doit justifier d'une assurance RC Pro en cours de validite. <strong>Un expert sans assurance engage votre responsabilite</strong> : en cas d'erreur dans le diagnostic, vous n'avez aucun recours. Les revendeurs de leads utilisent souvent des auto-entrepreneurs non assures.</p>
+      </div>
+
+      <div class="bg-white border-l-4 border-l-france-red border border-border p-6">
+        <div class="flex items-center gap-3 mb-3">
+          <svg class="w-6 h-6 text-france-red shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+          <h3 class="font-bold">Societe verifiable (SIRET, Kbis)</h3>
+        </div>
+        <p class="text-sm text-text-light leading-relaxed">Le cabinet doit etre une societe immatriculee, verifiable au registre du commerce. Nous excluons les sites vitrine sans structure juridique identifiable, les plateformes de mise en relation opaques et les intermediaires qui revendent vos coordonnees.</p>
+      </div>
+
+      <div class="bg-white border-l-4 border-l-france-red border border-border p-6">
+        <div class="flex items-center gap-3 mb-3">
+          <svg class="w-6 h-6 text-france-red shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <h3 class="font-bold">Rapport d'expertise complet et exploitable</h3>
+        </div>
+        <p class="text-sm text-text-light leading-relaxed">L'expert doit fournir un rapport ecrit detaille, avec photos, analyse des causes, preconisations de travaux et estimation chiffree. <strong>Un rapport incomplet ou bacler peut vous porter prejudice</strong> devant une assurance, un tribunal ou lors d'une vente immobiliere.</p>
+      </div>
+    </div>
+
+    <!-- Critères de classement -->
+    <h2 class="text-lg font-extrabold mb-2">Criteres de classement</h2>
+    <p class="text-sm text-text-light mb-4">Une fois les criteres eliminatoires valides, chaque cabinet est note sur 4 criteres ponderes.</p>
 
     <div class="space-y-6 mb-12">
       <div class="bg-white border border-border p-6">
         <div class="flex items-center gap-3 mb-3">
-          <span class="bg-france-blue text-white text-xs font-bold w-8 h-8 flex items-center justify-center">30%</span>
+          <span class="bg-france-blue text-white text-xs font-bold w-8 h-8 flex items-center justify-center">35%</span>
           <h3 class="font-bold">Evaluations clients</h3>
         </div>
-        <p class="text-sm text-text-light leading-relaxed">Note moyenne sur Google Business Profile et nombre total d'avis verifies. Seuls les avis des 12 derniers mois sont pris en compte pour le calcul de la note. Un minimum de 10 avis est requis pour etre classe.</p>
+        <p class="text-sm text-text-light leading-relaxed">Note moyenne sur Google Business Profile et nombre total d'avis verifies. Seuls les avis des 12 derniers mois sont pris en compte. Un minimum de 10 avis est requis pour etre classe.</p>
       </div>
 
       <div class="bg-white border border-border p-6">
         <div class="flex items-center gap-3 mb-3">
           <span class="bg-france-blue text-white text-xs font-bold w-8 h-8 flex items-center justify-center">25%</span>
-          <h3 class="font-bold">Qualifications professionnelles</h3>
+          <h3 class="font-bold">Qualifications et experience</h3>
         </div>
-        <p class="text-sm text-text-light leading-relaxed">Diplomes et certifications (ingenieur, architecte, expert judiciaire), affiliations a des organismes reconnus (FFEB, CECB, COFRAC). La formation continue et les specialisations sont egalement prises en compte.</p>
+        <p class="text-sm text-text-light leading-relaxed">Diplomes, certifications (ingenieur, architecte, expert judiciaire), affiliations professionnelles. Nombre d'annees d'exercice et volume de missions realisees.</p>
       </div>
 
       <div class="bg-white border border-border p-6">
         <div class="flex items-center gap-3 mb-3">
-          <span class="bg-france-blue text-white text-xs font-bold w-8 h-8 flex items-center justify-center">20%</span>
-          <h3 class="font-bold">Experience et anciennete</h3>
+          <span class="bg-france-blue text-white text-xs font-bold w-8 h-8 flex items-center justify-center">25%</span>
+          <h3 class="font-bold">Qualite du rapport d'expertise</h3>
         </div>
-        <p class="text-sm text-text-light leading-relaxed">Nombre d'annees d'exercice, volume de missions realisees et diversite des types d'expertise (fissures, humidite, malfacons, assistance achat). Les experts intervenant sur plusieurs typologies de desordres sont mieux notes.</p>
+        <p class="text-sm text-text-light leading-relaxed">Completude du rapport (photos, schemas, analyse des causes, preconisations chiffrees), delai de remise, valeur juridique. Un bon rapport doit etre exploitable devant un tribunal ou une assurance.</p>
       </div>
 
       <div class="bg-white border border-border p-6">
         <div class="flex items-center gap-3 mb-3">
           <span class="bg-france-blue text-white text-xs font-bold w-8 h-8 flex items-center justify-center">15%</span>
-          <h3 class="font-bold">Transparence tarifaire</h3>
+          <h3 class="font-bold">Transparence tarifaire et couverture</h3>
         </div>
-        <p class="text-sm text-text-light leading-relaxed">Clarte de la grille tarifaire, presence de devis detailles avant intervention, absence de frais caches. Le rapport qualite-prix est evalue en comparaison avec la moyenne du marche local.</p>
-      </div>
-
-      <div class="bg-white border border-border p-6">
-        <div class="flex items-center gap-3 mb-3">
-          <span class="bg-france-blue text-white text-xs font-bold w-8 h-8 flex items-center justify-center">10%</span>
-          <h3 class="font-bold">Couverture geographique</h3>
-        </div>
-        <p class="text-sm text-text-light leading-relaxed">Etendue de la zone d'intervention, delais moyens de prise en charge et disponibilite. Les cabinets capables d'intervenir rapidement sur un large perimetre obtiennent un meilleur score.</p>
+        <p class="text-sm text-text-light leading-relaxed">Clarte de la grille tarifaire, devis detaille avant intervention, absence de frais caches. Zone d'intervention et delais de prise en charge.</p>
       </div>
     </div>
 
+    <!-- Encart lowcost -->
+    <h2 class="text-lg font-extrabold mb-4">Attention aux experts "low-cost"</h2>
+    <div class="bg-[#fff8f0] border-l-4 border-l-[#e65100] border border-[#ffe0b2] p-6 mb-12">
+      <p class="text-sm leading-relaxed mb-4">
+        <strong>Un prix anormalement bas doit vous alerter.</strong> Certains acteurs proposent des "expertises" a 200-400 euros, tres en dessous du marche (800-2 500 euros en moyenne). Voici les risques :
+      </p>
+      <ul class="space-y-3 text-sm leading-relaxed">
+        <li class="flex gap-2">
+          <span class="text-[#e65100] font-bold shrink-0">1.</span>
+          <span><strong>Pas d'assurance RC Pro</strong> — En cas d'erreur de diagnostic, vous n'avez aucun recours. L'expert n'est pas couvert et ne pourra pas indemniser les consequences d'un mauvais conseil.</span>
+        </li>
+        <li class="flex gap-2">
+          <span class="text-[#e65100] font-bold shrink-0">2.</span>
+          <span><strong>Rapport bacler ou incomplet</strong> — Un rapport de 2 pages sans photos ni analyse des causes n'a aucune valeur juridique. Il ne sera pas accepte par une assurance, un tribunal ou un notaire.</span>
+        </li>
+        <li class="flex gap-2">
+          <span class="text-[#e65100] font-bold shrink-0">3.</span>
+          <span><strong>Revendeurs de leads</strong> — Certains sites ne sont pas des cabinets d'expertise : ils collectent vos coordonnees et les revendent a des auto-entrepreneurs, parfois non qualifies et non assures.</span>
+        </li>
+        <li class="flex gap-2">
+          <span class="text-[#e65100] font-bold shrink-0">4.</span>
+          <span><strong>Prejudice a long terme</strong> — Un mauvais diagnostic peut vous faire engager des travaux inutiles (plusieurs milliers d'euros), passer a cote d'un probleme structurel grave, ou perdre un recours judiciaire.</span>
+        </li>
+      </ul>
+      <p class="text-sm leading-relaxed mt-4">
+        <strong>Notre conseil :</strong> verifiez toujours que l'expert a une assurance RC Pro, une societe immatriculee, et qu'il s'engage a remettre un rapport complet et detaille. Un bon rapport d'expertise est un investissement, pas une depense.
+      </p>
+    </div>
+
+    <!-- Sources -->
     <h2 class="text-lg font-extrabold mb-4">Sources de donnees</h2>
     <div class="bg-white border border-border p-6 mb-12">
       <ul class="space-y-3 text-sm text-text-light leading-relaxed">
         <li class="flex gap-2"><span class="text-france-blue font-bold">—</span> Avis Google Business Profile (donnees publiques)</li>
+        <li class="flex gap-2"><span class="text-france-blue font-bold">—</span> Verification SIRET / Kbis via registres officiels</li>
+        <li class="flex gap-2"><span class="text-france-blue font-bold">—</span> Attestations d'assurance RC Pro</li>
         <li class="flex gap-2"><span class="text-france-blue font-bold">—</span> Sites web officiels des cabinets d'expertise</li>
         <li class="flex gap-2"><span class="text-france-blue font-bold">—</span> Registres professionnels et annuaires des federations</li>
-        <li class="flex gap-2"><span class="text-france-blue font-bold">—</span> Informations declaratives fournies par les cabinets</li>
-        <li class="flex gap-2"><span class="text-france-blue font-bold">—</span> Retours utilisateurs recueillis via notre formulaire de contact</li>
+        <li class="flex gap-2"><span class="text-france-blue font-bold">—</span> Retours utilisateurs recueillis via notre formulaire</li>
       </ul>
     </div>
 

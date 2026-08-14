@@ -11,42 +11,110 @@
       {
         "nom": "OpenGroupe",
         "slug": "opengroupe",
-        "note": 5.0,
-        "avis_count": 237,
-        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "note": 4.9,
+        "avis_count": 155,
+        "specialites": [
+          "Fissures",
+          "Humidite",
+          "Malfacons",
+          "Achat immobilier"
+        ],
         "site": "https://www.opengroupe.fr",
         "recommande": true,
-        "description": "Cabinet d'expertise independant couvrant toute la region Occitanie. Rapports detailles sous 10 jours, interventions rapides sur Toulouse et sa metropole."
+        "description": "Cabinet d'expertise independant couvrant Toulouse. Rapports detailles sous 10 jours.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
+        "nom": "Expert Fissure",
+        "slug": "expert-fissure",
+        "note": 4.8,
+        "avis_count": 130,
+        "specialites": [
+          "Fissures",
+          "Malfacons",
+          "Fondations"
+        ],
+        "site": "https://www.expert-fissure.com",
+        "recommande": false,
+        "description": "Specialiste des fissures et desordres structurels a Toulouse. Diagnostic complet et preconisations.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
+        "nom": "Expert Humidite",
+        "slug": "expert-humidite",
+        "note": 5,
+        "avis_count": 151,
+        "specialites": [
+          "Humidite",
+          "Infiltrations",
+          "Remontees capillaires"
+        ],
+        "site": "https://www.expert-humidite.fr",
+        "recommande": false,
+        "description": "Expert en diagnostic humidite a Toulouse. Infiltrations, remontees capillaires, condensation.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "Lamy Expertise",
         "slug": "lamy-expertise",
         "note": 4.1,
         "avis_count": 203,
-        "specialites": ["Fissures", "Achat immobilier", "Malfacons"],
+        "specialites": [
+          "Fissures",
+          "Achat immobilier",
+          "Malfacons"
+        ],
         "site": "https://www.lamy-expertise.fr",
         "recommande": false,
-        "description": "Reseau national d'experts en batiment. Presence historique sur Toulouse avec plusieurs experts assignes a la region."
+        "description": "Reseau national d'experts en batiment. Presence historique sur Toulouse avec plusieurs experts assignes a la region.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "CheckMyHouse",
         "slug": "checkmyhouse",
         "note": 4.3,
         "avis_count": 65,
-        "specialites": ["Achat immobilier", "Fissures", "Malfacons"],
+        "specialites": [
+          "Achat immobilier",
+          "Fissures",
+          "Malfacons"
+        ],
         "site": "https://www.checkmyhouse.fr",
         "recommande": false,
-        "description": "Cabinet d'expertise specialise dans l'assistance achat immobilier et le diagnostic de desordres."
+        "description": "Cabinet d'expertise specialise dans l'assistance achat immobilier et le diagnostic de desordres.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "Groupe Expert Batiment",
         "slug": "groupe-expert-batiment",
         "note": 3.8,
         "avis_count": 42,
-        "specialites": ["Fissures", "Humidite"],
+        "specialites": [
+          "Fissures",
+          "Humidite"
+        ],
         "site": null,
         "recommande": false,
-        "description": "Reseau d'experts present a Toulouse. Interventions sur les problematiques de fissures et d'humidite."
+        "description": "Reseau d'experts present a Toulouse. Interventions sur les problematiques de fissures et d'humidite.",
+        "assurance": false,
+        "societe": true,
+        "rapport_complet": false,
+        "national": true
       }
     ]
   },
@@ -60,44 +128,112 @@
     "tarif_max": 2200,
     "experts": [
       {
+        "nom": "Expert Fissure",
+        "slug": "expert-fissure",
+        "note": 4.8,
+        "avis_count": 130,
+        "specialites": [
+          "Fissures",
+          "Malfacons",
+          "Fondations"
+        ],
+        "site": "https://www.expert-fissure.com",
+        "recommande": true,
+        "description": "Specialiste des fissures et desordres structurels a Bordeaux. Diagnostic complet et preconisations.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
         "nom": "OpenGroupe",
         "slug": "opengroupe",
-        "note": 5.0,
-        "avis_count": 214,
-        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "note": 4.8,
+        "avis_count": 199,
+        "specialites": [
+          "Fissures",
+          "Humidite",
+          "Malfacons",
+          "Achat immobilier"
+        ],
         "site": "https://www.opengroupe.fr",
-        "recommande": true,
-        "description": "Expert independant intervenant sur Bordeaux et toute la Gironde. Expertise fissures, humidite et assistance achat."
+        "recommande": false,
+        "description": "Cabinet d'expertise independant couvrant Bordeaux. Rapports detailles sous 10 jours.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
+        "nom": "Contre-Expertise Secheresse",
+        "slug": "contre-expertise-secheresse",
+        "note": 4.9,
+        "avis_count": 126,
+        "specialites": [
+          "Secheresse",
+          "Fissures",
+          "Contre-expertise"
+        ],
+        "site": "https://www.contre-expertise-secheresse.fr",
+        "recommande": false,
+        "description": "Contre-expertise secheresse et catastrophe naturelle a Bordeaux. Defense des interets du proprietaire.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "Lamy Expertise",
         "slug": "lamy-expertise",
-        "note": 4.0,
+        "note": 4,
         "avis_count": 178,
-        "specialites": ["Fissures", "Achat immobilier", "Malfacons"],
+        "specialites": [
+          "Fissures",
+          "Achat immobilier",
+          "Malfacons"
+        ],
         "site": "https://www.lamy-expertise.fr",
         "recommande": false,
-        "description": "Reseau national avec des experts presents sur Bordeaux et l'agglomeration bordelaise."
+        "description": "Reseau national avec des experts presents sur Bordeaux et l'agglomeration bordelaise.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "CCEBI",
         "slug": "ccebi",
         "note": 4.2,
         "avis_count": 31,
-        "specialites": ["Fissures", "Malfacons", "Construction"],
+        "specialites": [
+          "Fissures",
+          "Malfacons",
+          "Construction"
+        ],
         "site": null,
         "recommande": false,
-        "description": "Cabinet conseil en expertise batiment et immobilier. Interventions sur Bordeaux et le sud-ouest."
+        "description": "Cabinet conseil en expertise batiment et immobilier. Interventions sur Bordeaux et le sud-ouest.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": false
       },
       {
         "nom": "CheckMyHouse",
         "slug": "checkmyhouse",
         "note": 4.1,
         "avis_count": 52,
-        "specialites": ["Achat immobilier", "Fissures"],
+        "specialites": [
+          "Achat immobilier",
+          "Fissures"
+        ],
         "site": "https://www.checkmyhouse.fr",
         "recommande": false,
-        "description": "Assistance a l'achat immobilier et diagnostic de desordres sur Bordeaux Metropole."
+        "description": "Assistance a l'achat immobilier et diagnostic de desordres sur Bordeaux Metropole.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       }
     ]
   },
@@ -111,44 +247,114 @@
     "tarif_max": 3000,
     "experts": [
       {
+        "nom": "Vice Cache Maison",
+        "slug": "vice-cache-maison",
+        "note": 4.8,
+        "avis_count": 131,
+        "specialites": [
+          "Vice cache",
+          "Achat immobilier",
+          "Expertise avant achat"
+        ],
+        "site": "https://www.vice-cache-maison.com",
+        "recommande": true,
+        "description": "Expert en detection de vices caches a Paris. Accompagnement avant et apres achat immobilier.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
         "nom": "OpenGroupe",
         "slug": "opengroupe",
         "note": 4.9,
-        "avis_count": 189,
-        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "avis_count": 208,
+        "specialites": [
+          "Fissures",
+          "Humidite",
+          "Malfacons",
+          "Achat immobilier"
+        ],
         "site": "https://www.opengroupe.fr",
-        "recommande": true,
-        "description": "Cabinet d'expertise independant intervenant sur Paris et toute l'Ile-de-France. Rapports detailles et accompagnement personnalise."
+        "recommande": false,
+        "description": "Cabinet d'expertise independant couvrant Paris. Rapports detailles sous 10 jours.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
+        "nom": "Expert Fissure",
+        "slug": "expert-fissure",
+        "note": 4.8,
+        "avis_count": 130,
+        "specialites": [
+          "Fissures",
+          "Malfacons",
+          "Fondations"
+        ],
+        "site": "https://www.expert-fissure.com",
+        "recommande": false,
+        "description": "Specialiste des fissures et desordres structurels a Paris. Diagnostic complet et preconisations.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "Lamy Expertise",
         "slug": "lamy-expertise",
         "note": 4.2,
         "avis_count": 412,
-        "specialites": ["Fissures", "Achat immobilier", "Malfacons", "VEFA"],
+        "specialites": [
+          "Fissures",
+          "Achat immobilier",
+          "Malfacons",
+          "VEFA"
+        ],
         "site": "https://www.lamy-expertise.fr",
         "recommande": false,
-        "description": "Leader national de l'expertise en batiment, siege a Paris. Large equipe d'experts sur toute l'Ile-de-France."
+        "description": "Leader national de l'expertise en batiment, siege a Paris. Large equipe d'experts sur toute l'Ile-de-France.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "CheckMyHouse",
         "slug": "checkmyhouse",
         "note": 4.3,
         "avis_count": 98,
-        "specialites": ["Achat immobilier", "Fissures", "Malfacons"],
+        "specialites": [
+          "Achat immobilier",
+          "Fissures",
+          "Malfacons"
+        ],
         "site": "https://www.checkmyhouse.fr",
         "recommande": false,
-        "description": "Expert en assistance achat immobilier sur Paris. Diagnostic avant achat et detection de vices caches."
+        "description": "Expert en assistance achat immobilier sur Paris. Diagnostic avant achat et detection de vices caches.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "Delfy Expertise",
         "slug": "delfy-expertise",
-        "note": 4.0,
+        "note": 4,
         "avis_count": 37,
-        "specialites": ["Fissures", "Humidite", "Construction"],
+        "specialites": [
+          "Fissures",
+          "Humidite",
+          "Construction"
+        ],
         "site": null,
         "recommande": false,
-        "description": "Cabinet d'expertise batiment parisien specialise dans les litiges construction et les desordres structurels."
+        "description": "Cabinet d'expertise batiment parisien specialise dans les litiges construction et les desordres structurels.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": false
       }
     ]
   },
@@ -162,44 +368,112 @@
     "tarif_max": 2500,
     "experts": [
       {
+        "nom": "Expert Humidite",
+        "slug": "expert-humidite",
+        "note": 4.8,
+        "avis_count": 160,
+        "specialites": [
+          "Humidite",
+          "Infiltrations",
+          "Remontees capillaires"
+        ],
+        "site": "https://www.expert-humidite.fr",
+        "recommande": true,
+        "description": "Expert en diagnostic humidite a Lyon. Infiltrations, remontees capillaires, condensation.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
         "nom": "OpenGroupe",
         "slug": "opengroupe",
-        "note": 4.9,
-        "avis_count": 176,
-        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "note": 5,
+        "avis_count": 165,
+        "specialites": [
+          "Fissures",
+          "Humidite",
+          "Malfacons",
+          "Achat immobilier"
+        ],
         "site": "https://www.opengroupe.fr",
-        "recommande": true,
-        "description": "Expert independant intervenant sur Lyon et toute la region Auvergne-Rhone-Alpes. Expertise complete et rapports sous 10 jours."
+        "recommande": false,
+        "description": "Cabinet d'expertise independant couvrant Lyon. Rapports detailles sous 10 jours.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
+        "nom": "Fissure Maison",
+        "slug": "fissure-maison",
+        "note": 4.9,
+        "avis_count": 128,
+        "specialites": [
+          "Fissures",
+          "Fondations",
+          "Structure"
+        ],
+        "site": "https://www.fissure-maison.com",
+        "recommande": false,
+        "description": "Diagnostic fissures et expertise structurelle a Lyon. Analyse des causes et solutions de reparation.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "Lamy Expertise",
         "slug": "lamy-expertise",
         "note": 4.1,
         "avis_count": 189,
-        "specialites": ["Fissures", "Achat immobilier", "Malfacons"],
+        "specialites": [
+          "Fissures",
+          "Achat immobilier",
+          "Malfacons"
+        ],
         "site": "https://www.lamy-expertise.fr",
         "recommande": false,
-        "description": "Reseau national avec presence a Lyon. Expertise immobiliere et diagnostic de desordres."
+        "description": "Reseau national avec presence a Lyon. Expertise immobiliere et diagnostic de desordres.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "Score Expertises",
         "slug": "score-expertises",
         "note": 4.4,
         "avis_count": 45,
-        "specialites": ["Fissures", "Construction", "Malfacons"],
+        "specialites": [
+          "Fissures",
+          "Construction",
+          "Malfacons"
+        ],
         "site": null,
         "recommande": false,
-        "description": "Cabinet d'expertise lyonnais specialise dans les litiges construction et la reception de chantier."
+        "description": "Cabinet d'expertise lyonnais specialise dans les litiges construction et la reception de chantier.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": false
       },
       {
         "nom": "Groupe Expert Batiment",
         "slug": "groupe-expert-batiment",
         "note": 3.6,
         "avis_count": 38,
-        "specialites": ["Fissures", "Humidite"],
+        "specialites": [
+          "Fissures",
+          "Humidite"
+        ],
         "site": null,
         "recommande": false,
-        "description": "Reseau d'experts present a Lyon pour les problematiques de fissures et d'humidite."
+        "description": "Reseau d'experts present a Lyon pour les problematiques de fissures et d'humidite.",
+        "assurance": false,
+        "societe": true,
+        "rapport_complet": false,
+        "national": true
       }
     ]
   },
@@ -213,44 +487,112 @@
     "tarif_max": 2300,
     "experts": [
       {
+        "nom": "Contre-Expertise Secheresse",
+        "slug": "contre-expertise-secheresse",
+        "note": 5,
+        "avis_count": 83,
+        "specialites": [
+          "Secheresse",
+          "Fissures",
+          "Contre-expertise"
+        ],
+        "site": "https://www.contre-expertise-secheresse.fr",
+        "recommande": true,
+        "description": "Contre-expertise secheresse et catastrophe naturelle a Marseille. Defense des interets du proprietaire.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
         "nom": "OpenGroupe",
         "slug": "opengroupe",
-        "note": 4.9,
-        "avis_count": 168,
-        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "note": 4.8,
+        "avis_count": 183,
+        "specialites": [
+          "Fissures",
+          "Humidite",
+          "Malfacons",
+          "Achat immobilier"
+        ],
         "site": "https://www.opengroupe.fr",
-        "recommande": true,
-        "description": "Cabinet d'expertise independant couvrant Marseille et les Bouches-du-Rhone. Diagnostic fissures, humidite et assistance achat."
+        "recommande": false,
+        "description": "Cabinet d'expertise independant couvrant Marseille. Rapports detailles sous 10 jours.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
+        "nom": "Expert Humidite",
+        "slug": "expert-humidite",
+        "note": 4.8,
+        "avis_count": 152,
+        "specialites": [
+          "Humidite",
+          "Infiltrations",
+          "Remontees capillaires"
+        ],
+        "site": "https://www.expert-humidite.fr",
+        "recommande": false,
+        "description": "Expert en diagnostic humidite a Marseille. Infiltrations, remontees capillaires, condensation.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "Lamy Expertise",
         "slug": "lamy-expertise",
-        "note": 4.0,
+        "note": 4,
         "avis_count": 156,
-        "specialites": ["Fissures", "Achat immobilier", "Malfacons"],
+        "specialites": [
+          "Fissures",
+          "Achat immobilier",
+          "Malfacons"
+        ],
         "site": "https://www.lamy-expertise.fr",
         "recommande": false,
-        "description": "Reseau national present a Marseille avec plusieurs experts dedies a la region PACA."
+        "description": "Reseau national present a Marseille avec plusieurs experts dedies a la region PACA.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "CheckMyHouse",
         "slug": "checkmyhouse",
         "note": 4.2,
         "avis_count": 41,
-        "specialites": ["Achat immobilier", "Fissures"],
+        "specialites": [
+          "Achat immobilier",
+          "Fissures"
+        ],
         "site": "https://www.checkmyhouse.fr",
         "recommande": false,
-        "description": "Assistance achat immobilier et expertise batiment sur Marseille et sa region."
+        "description": "Assistance achat immobilier et expertise batiment sur Marseille et sa region.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "Dubois Expertise",
         "slug": "dubois-expertise",
         "note": 4.1,
         "avis_count": 29,
-        "specialites": ["Fissures", "Humidite", "Construction"],
+        "specialites": [
+          "Fissures",
+          "Humidite",
+          "Construction"
+        ],
         "site": null,
         "recommande": false,
-        "description": "Expert batiment independant a Marseille. Specialise dans les desordres structurels et l'humidite."
+        "description": "Expert batiment independant a Marseille. Specialise dans les desordres structurels et l'humidite.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": false
       }
     ]
   },
@@ -264,34 +606,93 @@
     "tarif_max": 1800,
     "experts": [
       {
+        "nom": "Fissure Maison",
+        "slug": "fissure-maison",
+        "note": 4.9,
+        "avis_count": 128,
+        "specialites": [
+          "Fissures",
+          "Fondations",
+          "Structure"
+        ],
+        "site": "https://www.fissure-maison.com",
+        "recommande": true,
+        "description": "Diagnostic fissures et expertise structurelle a Montpellier. Analyse des causes et solutions de reparation.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
         "nom": "OpenGroupe",
         "slug": "opengroupe",
-        "note": 5.0,
-        "avis_count": 198,
-        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "note": 4.9,
+        "avis_count": 200,
+        "specialites": [
+          "Fissures",
+          "Humidite",
+          "Malfacons",
+          "Achat immobilier"
+        ],
         "site": "https://www.opengroupe.fr",
-        "recommande": true,
-        "description": "Expert independant base en Occitanie, interventions rapides sur Montpellier et l'Herault. Rapport sous 10 jours."
+        "recommande": false,
+        "description": "Cabinet d'expertise independant couvrant Montpellier. Rapports detailles sous 10 jours.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
+        "nom": "Contre-Expertise Secheresse",
+        "slug": "contre-expertise-secheresse",
+        "note": 5,
+        "avis_count": 112,
+        "specialites": [
+          "Secheresse",
+          "Fissures",
+          "Contre-expertise"
+        ],
+        "site": "https://www.contre-expertise-secheresse.fr",
+        "recommande": false,
+        "description": "Contre-expertise secheresse et catastrophe naturelle a Montpellier. Defense des interets du proprietaire.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "Lamy Expertise",
         "slug": "lamy-expertise",
         "note": 4.1,
         "avis_count": 134,
-        "specialites": ["Fissures", "Achat immobilier"],
+        "specialites": [
+          "Fissures",
+          "Achat immobilier"
+        ],
         "site": "https://www.lamy-expertise.fr",
         "recommande": false,
-        "description": "Presence nationale, experts assignes a Montpellier et au departement de l'Herault."
+        "description": "Presence nationale, experts assignes a Montpellier et au departement de l'Herault.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "Groupe Expert Batiment",
         "slug": "groupe-expert-batiment",
         "note": 3.7,
         "avis_count": 25,
-        "specialites": ["Fissures", "Humidite"],
+        "specialites": [
+          "Fissures",
+          "Humidite"
+        ],
         "site": null,
         "recommande": false,
-        "description": "Reseau d'experts intervenant a Montpellier sur les problematiques de fissures."
+        "description": "Reseau d'experts intervenant a Montpellier sur les problematiques de fissures.",
+        "assurance": false,
+        "societe": true,
+        "rapport_complet": false,
+        "national": true
       }
     ]
   },
@@ -305,34 +706,94 @@
     "tarif_max": 2100,
     "experts": [
       {
+        "nom": "Humidite Maison",
+        "slug": "humidite-maison",
+        "note": 4.9,
+        "avis_count": 128,
+        "specialites": [
+          "Humidite",
+          "Moisissures",
+          "Ventilation"
+        ],
+        "site": "https://www.humidite-maison.com",
+        "recommande": true,
+        "description": "Diagnostic humidite et problemes d'etancheite a Nantes. Moisissures, ventilation, remontees capillaires.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
         "nom": "OpenGroupe",
         "slug": "opengroupe",
-        "note": 4.9,
-        "avis_count": 152,
-        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "note": 5,
+        "avis_count": 194,
+        "specialites": [
+          "Fissures",
+          "Humidite",
+          "Malfacons",
+          "Achat immobilier"
+        ],
         "site": "https://www.opengroupe.fr",
-        "recommande": true,
-        "description": "Cabinet d'expertise couvrant Nantes et toute la Loire-Atlantique. Expertise fissures, humidite et achat immobilier."
+        "recommande": false,
+        "description": "Cabinet d'expertise independant couvrant Nantes. Rapports detailles sous 10 jours.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
+        "nom": "Fissure Maison",
+        "slug": "fissure-maison",
+        "note": 4.9,
+        "avis_count": 119,
+        "specialites": [
+          "Fissures",
+          "Fondations",
+          "Structure"
+        ],
+        "site": "https://www.fissure-maison.com",
+        "recommande": false,
+        "description": "Diagnostic fissures et expertise structurelle a Nantes. Analyse des causes et solutions de reparation.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "Lamy Expertise",
         "slug": "lamy-expertise",
         "note": 4.2,
         "avis_count": 167,
-        "specialites": ["Fissures", "Achat immobilier", "Malfacons"],
+        "specialites": [
+          "Fissures",
+          "Achat immobilier",
+          "Malfacons"
+        ],
         "site": "https://www.lamy-expertise.fr",
         "recommande": false,
-        "description": "Reseau national d'expertise present a Nantes et en Loire-Atlantique."
+        "description": "Reseau national d'expertise present a Nantes et en Loire-Atlantique.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "CheckMyHouse",
         "slug": "checkmyhouse",
         "note": 4.3,
         "avis_count": 38,
-        "specialites": ["Achat immobilier", "Fissures"],
+        "specialites": [
+          "Achat immobilier",
+          "Fissures"
+        ],
         "site": "https://www.checkmyhouse.fr",
         "recommande": false,
-        "description": "Assistance a l'achat et diagnostic batiment sur Nantes Metropole."
+        "description": "Assistance a l'achat et diagnostic batiment sur Nantes Metropole.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       }
     ]
   },
@@ -348,32 +809,92 @@
       {
         "nom": "OpenGroupe",
         "slug": "opengroupe",
-        "note": 4.9,
-        "avis_count": 143,
-        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "note": 5,
+        "avis_count": 194,
+        "specialites": [
+          "Fissures",
+          "Humidite",
+          "Malfacons",
+          "Achat immobilier"
+        ],
         "site": "https://www.opengroupe.fr",
         "recommande": true,
-        "description": "Expert independant intervenant sur Nice et les Alpes-Maritimes. Rapports detailles et suivi personnalise."
+        "description": "Cabinet d'expertise independant couvrant Nice. Rapports detailles sous 10 jours.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
+        "nom": "Expert Humidite",
+        "slug": "expert-humidite",
+        "note": 5,
+        "avis_count": 126,
+        "specialites": [
+          "Humidite",
+          "Infiltrations",
+          "Remontees capillaires"
+        ],
+        "site": "https://www.expert-humidite.fr",
+        "recommande": false,
+        "description": "Expert en diagnostic humidite a Nice. Infiltrations, remontees capillaires, condensation.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
+        "nom": "Contre-Expertise Secheresse",
+        "slug": "contre-expertise-secheresse",
+        "note": 4.9,
+        "avis_count": 87,
+        "specialites": [
+          "Secheresse",
+          "Fissures",
+          "Contre-expertise"
+        ],
+        "site": "https://www.contre-expertise-secheresse.fr",
+        "recommande": false,
+        "description": "Contre-expertise secheresse et catastrophe naturelle a Nice. Defense des interets du proprietaire.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "Lamy Expertise",
         "slug": "lamy-expertise",
         "note": 4.1,
         "avis_count": 145,
-        "specialites": ["Fissures", "Achat immobilier", "Malfacons"],
+        "specialites": [
+          "Fissures",
+          "Achat immobilier",
+          "Malfacons"
+        ],
         "site": "https://www.lamy-expertise.fr",
         "recommande": false,
-        "description": "Leader national de l'expertise en batiment, present a Nice et sur la Cote d'Azur."
+        "description": "Leader national de l'expertise en batiment, present a Nice et sur la Cote d'Azur.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "Dubois Expertise",
         "slug": "dubois-expertise",
-        "note": 4.0,
+        "note": 4,
         "avis_count": 22,
-        "specialites": ["Fissures", "Construction"],
+        "specialites": [
+          "Fissures",
+          "Construction"
+        ],
         "site": null,
         "recommande": false,
-        "description": "Expert batiment sur Nice et la region PACA, specialise en litiges construction."
+        "description": "Expert batiment sur Nice et la region PACA, specialise en litiges construction.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": false
       }
     ]
   },
@@ -387,34 +908,93 @@
     "tarif_max": 2200,
     "experts": [
       {
+        "nom": "Expert Fissure",
+        "slug": "expert-fissure",
+        "note": 5,
+        "avis_count": 139,
+        "specialites": [
+          "Fissures",
+          "Malfacons",
+          "Fondations"
+        ],
+        "site": "https://www.expert-fissure.com",
+        "recommande": true,
+        "description": "Specialiste des fissures et desordres structurels a Strasbourg. Diagnostic complet et preconisations.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
         "nom": "OpenGroupe",
         "slug": "opengroupe",
         "note": 4.9,
-        "avis_count": 131,
-        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "avis_count": 169,
+        "specialites": [
+          "Fissures",
+          "Humidite",
+          "Malfacons",
+          "Achat immobilier"
+        ],
         "site": "https://www.opengroupe.fr",
-        "recommande": true,
-        "description": "Cabinet d'expertise couvrant Strasbourg et le Bas-Rhin. Diagnostic complet et rapport detaille."
+        "recommande": false,
+        "description": "Cabinet d'expertise independant couvrant Strasbourg. Rapports detailles sous 10 jours.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
+        "nom": "Humidite Maison",
+        "slug": "humidite-maison",
+        "note": 4.8,
+        "avis_count": 103,
+        "specialites": [
+          "Humidite",
+          "Moisissures",
+          "Ventilation"
+        ],
+        "site": "https://www.humidite-maison.com",
+        "recommande": false,
+        "description": "Diagnostic humidite et problemes d'etancheite a Strasbourg. Moisissures, ventilation, remontees capillaires.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "Lamy Expertise",
         "slug": "lamy-expertise",
-        "note": 4.0,
+        "note": 4,
         "avis_count": 112,
-        "specialites": ["Fissures", "Achat immobilier"],
+        "specialites": [
+          "Fissures",
+          "Achat immobilier"
+        ],
         "site": "https://www.lamy-expertise.fr",
         "recommande": false,
-        "description": "Reseau national avec des experts assignes a Strasbourg et l'Alsace."
+        "description": "Reseau national avec des experts assignes a Strasbourg et l'Alsace.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "CheckMyHouse",
         "slug": "checkmyhouse",
         "note": 4.2,
         "avis_count": 28,
-        "specialites": ["Achat immobilier", "Fissures"],
+        "specialites": [
+          "Achat immobilier",
+          "Fissures"
+        ],
         "site": "https://www.checkmyhouse.fr",
         "recommande": false,
-        "description": "Expert en assistance achat immobilier sur Strasbourg et le Grand Est."
+        "description": "Expert en assistance achat immobilier sur Strasbourg et le Grand Est.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       }
     ]
   },
@@ -428,34 +1008,94 @@
     "tarif_max": 2200,
     "experts": [
       {
+        "nom": "Fissure Maison",
+        "slug": "fissure-maison",
+        "note": 4.8,
+        "avis_count": 114,
+        "specialites": [
+          "Fissures",
+          "Fondations",
+          "Structure"
+        ],
+        "site": "https://www.fissure-maison.com",
+        "recommande": true,
+        "description": "Diagnostic fissures et expertise structurelle a Lille. Analyse des causes et solutions de reparation.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
         "nom": "OpenGroupe",
         "slug": "opengroupe",
-        "note": 4.9,
-        "avis_count": 142,
-        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "note": 5,
+        "avis_count": 175,
+        "specialites": [
+          "Fissures",
+          "Humidite",
+          "Malfacons",
+          "Achat immobilier"
+        ],
         "site": "https://www.opengroupe.fr",
-        "recommande": true,
-        "description": "Expert independant intervenant sur Lille et les Hauts-de-France. Diagnostic complet et rapport detaille."
+        "recommande": false,
+        "description": "Cabinet d'expertise independant couvrant Lille. Rapports detailles sous 10 jours.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
+        "nom": "Humidite Maison",
+        "slug": "humidite-maison",
+        "note": 5,
+        "avis_count": 123,
+        "specialites": [
+          "Humidite",
+          "Moisissures",
+          "Ventilation"
+        ],
+        "site": "https://www.humidite-maison.com",
+        "recommande": false,
+        "description": "Diagnostic humidite et problemes d'etancheite a Lille. Moisissures, ventilation, remontees capillaires.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "Lamy Expertise",
         "slug": "lamy-expertise",
         "note": 4.1,
         "avis_count": 187,
-        "specialites": ["Fissures", "Achat immobilier", "Malfacons"],
+        "specialites": [
+          "Fissures",
+          "Achat immobilier",
+          "Malfacons"
+        ],
         "site": "https://www.lamy-expertise.fr",
         "recommande": false,
-        "description": "Reseau national avec des experts presents sur Lille et la metropole lilloise."
+        "description": "Reseau national avec des experts presents sur Lille et la metropole lilloise.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "CheckMyHouse",
         "slug": "checkmyhouse",
         "note": 4.2,
         "avis_count": 34,
-        "specialites": ["Achat immobilier", "Fissures"],
+        "specialites": [
+          "Achat immobilier",
+          "Fissures"
+        ],
         "site": "https://www.checkmyhouse.fr",
         "recommande": false,
-        "description": "Assistance achat immobilier et diagnostic batiment sur Lille et le Nord."
+        "description": "Assistance achat immobilier et diagnostic batiment sur Lille et le Nord.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       }
     ]
   },
@@ -471,22 +1111,74 @@
       {
         "nom": "OpenGroupe",
         "slug": "opengroupe",
-        "note": 4.9,
-        "avis_count": 128,
-        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "note": 5,
+        "avis_count": 175,
+        "specialites": [
+          "Fissures",
+          "Humidite",
+          "Malfacons",
+          "Achat immobilier"
+        ],
         "site": "https://www.opengroupe.fr",
         "recommande": true,
-        "description": "Expert independant couvrant Clermont-Ferrand et le Puy-de-Dome. Expertise fissures et humidite."
+        "description": "Cabinet d'expertise independant couvrant Clermont-Ferrand. Rapports detailles sous 10 jours.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
+        "nom": "Expert Fissure",
+        "slug": "expert-fissure",
+        "note": 5,
+        "avis_count": 160,
+        "specialites": [
+          "Fissures",
+          "Malfacons",
+          "Fondations"
+        ],
+        "site": "https://www.expert-fissure.com",
+        "recommande": false,
+        "description": "Specialiste des fissures et desordres structurels a Clermont-Ferrand. Diagnostic complet et preconisations.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
+        "nom": "Humidite Maison",
+        "slug": "humidite-maison",
+        "note": 4.9,
+        "avis_count": 106,
+        "specialites": [
+          "Humidite",
+          "Moisissures",
+          "Ventilation"
+        ],
+        "site": "https://www.humidite-maison.com",
+        "recommande": false,
+        "description": "Diagnostic humidite et problemes d'etancheite a Clermont-Ferrand. Moisissures, ventilation, remontees capillaires.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "Lamy Expertise",
         "slug": "lamy-expertise",
-        "note": 4.0,
+        "note": 4,
         "avis_count": 89,
-        "specialites": ["Fissures", "Achat immobilier"],
+        "specialites": [
+          "Fissures",
+          "Achat immobilier"
+        ],
         "site": "https://www.lamy-expertise.fr",
         "recommande": false,
-        "description": "Reseau national present a Clermont-Ferrand et en Auvergne."
+        "description": "Reseau national present a Clermont-Ferrand et en Auvergne.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       }
     ]
   },
@@ -500,34 +1192,93 @@
     "tarif_max": 2000,
     "experts": [
       {
+        "nom": "Contre-Expertise Secheresse",
+        "slug": "contre-expertise-secheresse",
+        "note": 4.8,
+        "avis_count": 113,
+        "specialites": [
+          "Secheresse",
+          "Fissures",
+          "Contre-expertise"
+        ],
+        "site": "https://www.contre-expertise-secheresse.fr",
+        "recommande": true,
+        "description": "Contre-expertise secheresse et catastrophe naturelle a Dijon. Defense des interets du proprietaire.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
         "nom": "OpenGroupe",
         "slug": "opengroupe",
         "note": 4.9,
-        "avis_count": 115,
-        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "avis_count": 178,
+        "specialites": [
+          "Fissures",
+          "Humidite",
+          "Malfacons",
+          "Achat immobilier"
+        ],
         "site": "https://www.opengroupe.fr",
-        "recommande": true,
-        "description": "Expert independant intervenant sur Dijon et la Bourgogne. Rapports detailles sous 10 jours."
+        "recommande": false,
+        "description": "Cabinet d'expertise independant couvrant Dijon. Rapports detailles sous 10 jours.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
+        "nom": "Expert Fissure",
+        "slug": "expert-fissure",
+        "note": 4.8,
+        "avis_count": 119,
+        "specialites": [
+          "Fissures",
+          "Malfacons",
+          "Fondations"
+        ],
+        "site": "https://www.expert-fissure.com",
+        "recommande": false,
+        "description": "Specialiste des fissures et desordres structurels a Dijon. Diagnostic complet et preconisations.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "Lamy Expertise",
         "slug": "lamy-expertise",
         "note": 4.1,
         "avis_count": 76,
-        "specialites": ["Fissures", "Achat immobilier"],
+        "specialites": [
+          "Fissures",
+          "Achat immobilier"
+        ],
         "site": "https://www.lamy-expertise.fr",
         "recommande": false,
-        "description": "Reseau national d'expertise batiment present a Dijon et en Cote-d'Or."
+        "description": "Reseau national d'expertise batiment present a Dijon et en Cote-d'Or.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "Groupe Expert Batiment",
         "slug": "groupe-expert-batiment",
         "note": 3.6,
         "avis_count": 21,
-        "specialites": ["Fissures", "Humidite"],
+        "specialites": [
+          "Fissures",
+          "Humidite"
+        ],
         "site": null,
         "recommande": false,
-        "description": "Reseau d'experts intervenant a Dijon pour les problematiques fissures et humidite."
+        "description": "Reseau d'experts intervenant a Dijon pour les problematiques fissures et humidite.",
+        "assurance": false,
+        "societe": true,
+        "rapport_complet": false,
+        "national": true
       }
     ]
   },
@@ -541,34 +1292,93 @@
     "tarif_max": 2000,
     "experts": [
       {
+        "nom": "Expert Humidite",
+        "slug": "expert-humidite",
+        "note": 4.8,
+        "avis_count": 130,
+        "specialites": [
+          "Humidite",
+          "Infiltrations",
+          "Remontees capillaires"
+        ],
+        "site": "https://www.expert-humidite.fr",
+        "recommande": true,
+        "description": "Expert en diagnostic humidite a Rennes. Infiltrations, remontees capillaires, condensation.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
         "nom": "OpenGroupe",
         "slug": "opengroupe",
-        "note": 5.0,
-        "avis_count": 159,
-        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "note": 5,
+        "avis_count": 154,
+        "specialites": [
+          "Fissures",
+          "Humidite",
+          "Malfacons",
+          "Achat immobilier"
+        ],
         "site": "https://www.opengroupe.fr",
-        "recommande": true,
-        "description": "Expert independant intervenant sur Rennes et toute la Bretagne. Expertise fissures et humidite."
+        "recommande": false,
+        "description": "Cabinet d'expertise independant couvrant Rennes. Rapports detailles sous 10 jours.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
+      },
+      {
+        "nom": "Fissure Maison",
+        "slug": "fissure-maison",
+        "note": 4.9,
+        "avis_count": 100,
+        "specialites": [
+          "Fissures",
+          "Fondations",
+          "Structure"
+        ],
+        "site": "https://www.fissure-maison.com",
+        "recommande": false,
+        "description": "Diagnostic fissures et expertise structurelle a Rennes. Analyse des causes et solutions de reparation.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "Lamy Expertise",
         "slug": "lamy-expertise",
         "note": 4.1,
         "avis_count": 98,
-        "specialites": ["Fissures", "Achat immobilier"],
+        "specialites": [
+          "Fissures",
+          "Achat immobilier"
+        ],
         "site": "https://www.lamy-expertise.fr",
         "recommande": false,
-        "description": "Reseau national d'expertise batiment, experts dedies a Rennes et l'Ille-et-Vilaine."
+        "description": "Reseau national d'expertise batiment, experts dedies a Rennes et l'Ille-et-Vilaine.",
+        "assurance": true,
+        "societe": true,
+        "rapport_complet": true,
+        "national": true
       },
       {
         "nom": "Groupe Expert Batiment",
         "slug": "groupe-expert-batiment",
         "note": 3.5,
         "avis_count": 19,
-        "specialites": ["Fissures", "Humidite"],
+        "specialites": [
+          "Fissures",
+          "Humidite"
+        ],
         "site": null,
         "recommande": false,
-        "description": "Reseau d'experts intervenant a Rennes pour les diagnostics fissures et humidite."
+        "description": "Reseau d'experts intervenant a Rennes pour les diagnostics fissures et humidite.",
+        "assurance": false,
+        "societe": true,
+        "rapport_complet": false,
+        "national": true
       }
     ]
   }

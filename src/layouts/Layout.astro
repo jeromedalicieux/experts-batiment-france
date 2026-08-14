@@ -86,6 +86,7 @@ const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).href;
           <li><a href="/tarifs/" class="block py-3 px-4 text-text-light hover:text-france-blue transition-colors border-b-2 border-transparent hover:border-france-blue">Tarifs</a></li>
           <li><a href="/experts/" class="block py-3 px-4 text-text-light hover:text-france-blue transition-colors border-b-2 border-transparent hover:border-france-blue">Annuaire</a></li>
           <li><a href="/methodologie/" class="block py-3 px-4 text-text-light hover:text-france-blue transition-colors border-b-2 border-transparent hover:border-france-blue">Methodologie</a></li>
+          <li><a href="/devis/" class="block py-3 px-4 text-france-red font-bold hover:text-france-blue transition-colors border-b-2 border-transparent hover:border-france-red">Devis gratuit</a></li>
         </ul>
       </div>
     </nav>
@@ -96,7 +97,8 @@ const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).href;
         <li><a href="/classement/" class="block py-3 px-4 hover:bg-bg border-b border-border">Classement 2026</a></li>
         <li><a href="/tarifs/" class="block py-3 px-4 hover:bg-bg border-b border-border">Tarifs</a></li>
         <li><a href="/experts/" class="block py-3 px-4 hover:bg-bg border-b border-border">Annuaire</a></li>
-        <li><a href="/methodologie/" class="block py-3 px-4 hover:bg-bg">Methodologie</a></li>
+        <li><a href="/methodologie/" class="block py-3 px-4 hover:bg-bg border-b border-border">Methodologie</a></li>
+        <li><a href="/devis/" class="block py-3 px-4 hover:bg-bg text-france-red font-bold">Devis gratuit</a></li>
       </ul>
     </div>
   </header>
@@ -131,6 +133,7 @@ const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).href;
             <li><a href="/classement/" class="hover:text-white transition-colors">Classement 2026</a></li>
             <li><a href="/tarifs/" class="hover:text-white transition-colors">Grille tarifaire</a></li>
             <li><a href="/experts/" class="hover:text-white transition-colors">Annuaire experts</a></li>
+            <li><a href="/devis/" class="hover:text-white transition-colors">Devis gratuit</a></li>
           </ul>
         </div>
         <div>
@@ -163,6 +166,30 @@ const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).href;
   <script>
     document.getElementById('menu-toggle')?.addEventListener('click', () => {
       document.getElementById('mobile-menu')?.classList.toggle('hidden');
+    });
+
+    // Tracking clics sortants vers les sites experts
+    document.addEventListener('click', (e) => {
+      const link = (e.target as HTMLElement).closest('a[href]') as HTMLAnchorElement;
+      if (!link) return;
+      const href = link.getAttribute('href') || '';
+      if (!href.startsWith('http') || href.includes('experts-batiment-france.fr')) return;
+
+      // Identifier le site expert clique
+      const domain = new URL(href).hostname.replace('www.', '');
+      const page = window.location.pathname;
+
+      // Stocker dans localStorage pour stats
+      const clicks = JSON.parse(localStorage.getItem('ebf_clicks') || '[]');
+      clicks.push({ domain, page, ts: Date.now() });
+      // Garder les 500 derniers
+      if (clicks.length > 500) clicks.splice(0, clicks.length - 500);
+      localStorage.setItem('ebf_clicks', JSON.stringify(clicks));
+
+      // Beacon vers endpoint de tracking (si configure)
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/track', JSON.stringify({ event: 'outbound_click', domain, page }));
+      }
     });
   </script>
 </body>
