@@ -1,27 +1,55 @@
 ---
 import villes from '../data/villes.json';
+import departements from '../data/departements.json';
+
+// Build search index: villes directes + départements + préfectures
+const searchItems = [
+  // Villes avec page dédiée (priorité haute)
+  ...villes.map(v => ({
+    label: v.nom,
+    sub: `${v.region} — ${v.experts.length} experts`,
+    slug: v.slug,
+    type: 'ville' as const,
+    keywords: [v.nom.toLowerCase(), v.departement],
+  })),
+  // Départements (par nom, numéro et préfecture)
+  ...departements
+    .filter(d => !villes.some(v => v.slug === d.expert && v.nom === d.ville))
+    .map(d => ({
+      label: d.ville,
+      sub: `${d.nom} (${d.code}) — ${d.region}`,
+      slug: d.expert,
+      type: 'dept' as const,
+      keywords: [d.ville.toLowerCase(), d.nom.toLowerCase(), d.code],
+    })),
+];
+
+const searchJSON = JSON.stringify(searchItems);
 ---
 
 <div class="bg-white border border-border shadow-sm p-6 md:p-8 max-w-2xl mx-auto">
-  <label for="ville-search" class="block text-base font-bold mb-3">Rechercher un expert par ville</label>
+  <label for="ville-search" class="block text-base font-bold mb-3">Rechercher par ville ou departement</label>
   <div class="relative flex">
-    <input
-      type="text"
-      id="ville-search"
-      placeholder="Entrez votre ville..."
-      autocomplete="off"
-      class="flex-1 border border-border border-r-0 px-4 py-3 text-base focus:border-france-blue focus:outline-none"
-    />
-    <button class="bg-france-blue text-white px-4 hover:bg-primary-light transition-colors" aria-label="Rechercher">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div class="relative flex-1">
+      <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-text-light pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
       </svg>
+      <input
+        type="text"
+        id="ville-search"
+        placeholder="Ville, departement ou code postal..."
+        autocomplete="off"
+        class="w-full border border-border border-r-0 pl-10 pr-4 py-3 text-base focus:border-france-blue focus:outline-none"
+      />
+    </div>
+    <button id="search-btn" class="bg-france-blue text-white px-5 font-bold text-sm hover:bg-primary-light transition-colors whitespace-nowrap" aria-label="Rechercher">
+      Rechercher
     </button>
-    <ul id="ville-results" class="absolute top-full left-0 right-0 bg-white border border-border mt-0 hidden shadow-md max-h-60 overflow-y-auto z-20"></ul>
+    <ul id="ville-results" class="absolute top-full left-0 right-0 bg-white border border-border mt-0 hidden shadow-lg max-h-72 overflow-y-auto z-20"></ul>
   </div>
-  <div class="mt-4 flex flex-wrap gap-2">
-    <span class="text-xs text-text-light mr-1 py-1">Acces rapide :</span>
-    {villes.slice(0, 6).map((v) => (
+  <div class="mt-4 flex flex-wrap gap-x-3 gap-y-1">
+    <span class="text-xs text-text-light mr-1 py-1">Populaires :</span>
+    {villes.slice(0, 7).map((v) => (
       <a href={`/experts/${v.slug}/`} class="text-xs text-france-blue underline underline-offset-2 hover:text-accent transition-colors py-1">
         {v.nom}
       </a>
@@ -29,30 +57,126 @@ import villes from '../data/villes.json';
   </div>
 </div>
 
-<script define:vars={{ villes: villes.map(v => ({ slug: v.slug, nom: v.nom })) }}>
+<script define:vars={{ searchJSON }}>
+  const items = JSON.parse(searchJSON);
   const input = document.getElementById('ville-search');
   const results = document.getElementById('ville-results');
+  const searchBtn = document.getElementById('search-btn');
+  let activeIndex = -1;
 
-  input?.addEventListener('input', () => {
-    const q = input.value.toLowerCase().trim();
-    if (q.length < 2) {
+  function normalize(str) {
+    return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[-']/g, ' ');
+  }
+
+  function search(q) {
+    const nq = normalize(q);
+    if (nq.length < 2) {
       results?.classList.add('hidden');
       return;
     }
-    const matches = villes.filter(v => v.nom.toLowerCase().includes(q));
-    if (matches.length === 0) {
-      results.innerHTML = '<li class="px-4 py-3 text-text-light text-sm">Aucune ville trouvee</li>';
+
+    // Score matches
+    const scored = items
+      .map(item => {
+        const matchLabel = normalize(item.label).includes(nq);
+        const matchKeywords = item.keywords.some(k => normalize(k).includes(nq));
+        const matchSub = normalize(item.sub).includes(nq);
+        const exactStart = normalize(item.label).startsWith(nq);
+        const exactCode = item.keywords.some(k => k === nq);
+
+        if (!matchLabel && !matchKeywords && !matchSub) return null;
+
+        let score = 0;
+        if (exactCode) score += 100;
+        if (exactStart) score += 50;
+        if (item.type === 'ville') score += 20;
+        if (matchLabel) score += 10;
+        if (matchKeywords) score += 5;
+        return { ...item, score };
+      })
+      .filter(Boolean)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 8);
+
+    activeIndex = -1;
+
+    if (scored.length === 0) {
+      results.innerHTML = `
+        <li class="px-4 py-3 text-text-light text-sm">
+          Aucun resultat pour « ${q} »
+        </li>
+        <li>
+          <a href="/experts/" class="block px-4 py-3 text-sm text-france-blue font-medium hover:bg-bg border-t border-border">
+            Voir tous les experts &rarr;
+          </a>
+        </li>`;
     } else {
-      results.innerHTML = matches.map(v =>
-        `<li><a href="/experts/${v.slug}/" class="block px-4 py-3 hover:bg-bg text-sm border-b border-border last:border-0 transition-colors">${v.nom}</a></li>`
-      ).join('');
+      results.innerHTML = scored.map((item, i) => {
+        const icon = item.type === 'ville'
+          ? '<svg class="w-4 h-4 text-france-blue shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>'
+          : '<svg class="w-4 h-4 text-text-light shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>';
+        return `<li>
+          <a href="/experts/${item.slug}/" class="search-result flex items-center gap-3 px-4 py-3 hover:bg-bg text-sm border-b border-border last:border-0 transition-colors" data-index="${i}">
+            ${icon}
+            <span class="min-w-0">
+              <span class="font-semibold block truncate">${item.label}</span>
+              <span class="text-xs text-text-light block truncate">${item.sub}</span>
+            </span>
+          </a>
+        </li>`;
+      }).join('');
     }
     results?.classList.remove('hidden');
+  }
+
+  input?.addEventListener('input', () => search(input.value.trim()));
+
+  // Keyboard navigation
+  input?.addEventListener('keydown', (e) => {
+    const items = results?.querySelectorAll('.search-result');
+    if (!items || items.length === 0) return;
+
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      activeIndex = Math.min(activeIndex + 1, items.length - 1);
+      items.forEach((el, i) => el.classList.toggle('bg-bg', i === activeIndex));
+      items[activeIndex]?.scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      activeIndex = Math.max(activeIndex - 1, 0);
+      items.forEach((el, i) => el.classList.toggle('bg-bg', i === activeIndex));
+      items[activeIndex]?.scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (activeIndex >= 0 && items[activeIndex]) {
+        window.location.href = items[activeIndex].getAttribute('href');
+      } else if (items.length > 0) {
+        window.location.href = items[0].getAttribute('href');
+      }
+    } else if (e.key === 'Escape') {
+      results?.classList.add('hidden');
+      activeIndex = -1;
+    }
   });
 
+  // Search button click
+  searchBtn?.addEventListener('click', () => {
+    const q = input?.value.trim();
+    if (q) search(q);
+    const first = results?.querySelector('.search-result');
+    if (first) window.location.href = first.getAttribute('href');
+  });
+
+  // Close on outside click
   document.addEventListener('click', (e) => {
     if (!input?.contains(e.target) && !results?.contains(e.target)) {
       results?.classList.add('hidden');
+      activeIndex = -1;
     }
+  });
+
+  // Focus → reopen if has value
+  input?.addEventListener('focus', () => {
+    if (input.value.trim().length >= 2) search(input.value.trim());
   });
 </script>
