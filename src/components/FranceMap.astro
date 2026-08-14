@@ -2,8 +2,8 @@
 import villes from '../data/villes.json';
 import regionsGeo from '../data/regions-geo.json';
 
-// Coordonnées des villes projetées geo -> SVG (viewBox 0 0 500 500)
-const coords: Record<string, { x: number; y: number; align?: string }> = {
+// Villes principales (avec page dédiée) — gros points
+const primaryCoords: Record<string, { x: number; y: number; align: string }> = {
   paris:              { x: 245, y: 115, align: 'start' },
   lyon:               { x: 323, y: 250, align: 'start' },
   marseille:          { x: 340, y: 357, align: 'end' },
@@ -18,6 +18,32 @@ const coords: Record<string, { x: number; y: number; align?: string }> = {
   'clermont-ferrand': { x: 260, y: 260, align: 'end' },
   dijon:              { x: 330, y: 185, align: 'start' },
 };
+
+// Villes secondaires (pas de page propre, lien vers expert proche) — petits points
+const secondaryCities = [
+  { nom: 'Rouen', x: 213, y: 100, align: 'end', expert: 'paris' },
+  { nom: 'Caen', x: 163, y: 104, align: 'end', expert: 'rennes' },
+  { nom: 'Reims', x: 301, y: 96, align: 'start', expert: 'paris' },
+  { nom: 'Metz', x: 373, y: 107, align: 'start', expert: 'strasbourg' },
+  { nom: 'Amiens', x: 244, y: 73, align: 'end', expert: 'lille' },
+  { nom: 'Tours', x: 197, y: 189, align: 'end', expert: 'nantes' },
+  { nom: 'Orleans', x: 237, y: 163, align: 'start', expert: 'paris' },
+  { nom: 'Angers', x: 155, y: 192, align: 'end', expert: 'nantes' },
+  { nom: 'Poitiers', x: 179, y: 232, align: 'end', expert: 'bordeaux' },
+  { nom: 'Limoges', x: 208, y: 266, align: 'end', expert: 'bordeaux' },
+  { nom: 'Grenoble', x: 352, y: 268, align: 'start', expert: 'lyon' },
+  { nom: 'Saint-Etienne', x: 302, y: 268, align: 'end', expert: 'lyon' },
+  { nom: 'Besancon', x: 370, y: 188, align: 'start', expert: 'dijon' },
+  { nom: 'Perpignan', x: 266, y: 383, align: 'start', expert: 'montpellier' },
+  { nom: 'Pau', x: 165, y: 370, align: 'end', expert: 'bordeaux' },
+  { nom: 'Brest', x: 55, y: 140, align: 'end', expert: 'rennes' },
+  { nom: 'La Rochelle', x: 133, y: 240, align: 'end', expert: 'bordeaux' },
+  { nom: 'Toulon', x: 370, y: 373, align: 'start', expert: 'marseille' },
+  { nom: 'Avignon', x: 325, y: 330, align: 'end', expert: 'marseille' },
+  { nom: 'Valence', x: 327, y: 290, align: 'start', expert: 'lyon' },
+  { nom: 'Nancy', x: 375, y: 130, align: 'start', expert: 'strasbourg' },
+  { nom: 'Le Mans', x: 177, y: 163, align: 'end', expert: 'nantes' },
+];
 
 // Mapping région → ville principale (pour le lien au tap mobile)
 const regionToVille: Record<string, string> = {
@@ -36,32 +62,22 @@ const regionToVille: Record<string, string> = {
   'Corse': 'marseille',
 };
 
-// Couleurs alternées par région (palette subtile et cohérente)
+// Couleurs alternées par région
 const regionColors: Record<string, string> = {
-  '11': '#e8eef6', // Île-de-France
-  '24': '#eef2e8', // Centre-Val de Loire
-  '27': '#f0eae8', // Bourgogne-Franche-Comté
-  '28': '#e8f0f0', // Normandie
-  '32': '#eee8f0', // Hauts-de-France
-  '44': '#f0ece8', // Grand Est
-  '52': '#e8eef0', // Pays de la Loire
-  '53': '#f0e8ec', // Bretagne
-  '75': '#eef0e8', // Nouvelle-Aquitaine
-  '76': '#f0e8e8', // Occitanie
-  '84': '#e8f0ec', // Auvergne-Rhône-Alpes
-  '93': '#ece8f0', // PACA
-  '94': '#f0ede8', // Corse
+  '11': '#e8eef6', '24': '#eef2e8', '27': '#f0eae8', '28': '#e8f0f0',
+  '32': '#eee8f0', '44': '#f0ece8', '52': '#e8eef0', '53': '#f0e8ec',
+  '75': '#eef0e8', '76': '#f0e8e8', '84': '#e8f0ec', '93': '#ece8f0',
+  '94': '#f0ede8',
 };
 
 const villesWithCoords = villes
-  .filter((v) => coords[v.slug])
+  .filter((v) => primaryCoords[v.slug])
   .map((v, i) => ({
     ...v,
-    coord: coords[v.slug],
-    delay: i * 0.08,
+    coord: primaryCoords[v.slug],
+    delay: i * 0.06,
   }));
 
-// Serialize region-ville mapping for client script
 const regionVilleJSON = JSON.stringify(regionToVille);
 ---
 
@@ -99,43 +115,49 @@ const regionVilleJSON = JSON.stringify(regionToVille);
       ))}
     </g>
 
-    <!-- Points interactifs des villes -->
+    <!-- Villes secondaires (petits points) -->
+    {secondaryCities.map((city, i) => (
+      <g class="city-point city-secondary" style={`--delay: ${0.8 + i * 0.03}s`} data-ville={city.nom} data-slug={city.expert} data-type="secondary">
+        <a href={`/experts/${city.expert}/`} class="group">
+          <circle cx={city.x} cy={city.y} r="4" fill="#5770be" stroke="white" stroke-width="1.5" class="city-dot-sm cursor-pointer" />
+          <text
+            x={city.align === 'end' ? city.x - 8 : city.x + 8}
+            y={city.y + 4}
+            text-anchor={city.align === 'end' ? 'end' : 'start'}
+            class="city-label-hover text-[9px] font-semibold fill-[#161616] pointer-events-none"
+            style="font-family: Inter, system-ui, sans-serif; paint-order: stroke; stroke: white; stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round;"
+          >{city.nom}</text>
+        </a>
+      </g>
+    ))}
+
+    <!-- Villes principales (gros points) -->
     {villesWithCoords.map((v) => {
       const c = v.coord;
       const labelX = c.align === 'end' ? c.x - 14 : c.x + 14;
       const anchor = c.align === 'end' ? 'end' : 'start';
       const recommande = v.experts.find((e: any) => e.recommande);
       return (
-        <g class="city-point" style={`--delay: ${v.delay}s`} data-ville={v.nom} data-experts={v.experts.length} data-note={recommande?.note} data-slug={v.slug}>
+        <g class="city-point city-primary" style={`--delay: ${v.delay}s`} data-ville={v.nom} data-experts={v.experts.length} data-note={recommande?.note} data-slug={v.slug} data-type="primary">
           <a href={`/experts/${v.slug}/`} class="group">
-            {/* Pulse animé */}
             <circle cx={c.x} cy={c.y} r="7" class="city-pulse" />
-            {/* Halo hover */}
             <circle cx={c.x} cy={c.y} r="22" fill="#000091" opacity="0" class="group-hover:opacity-[0.08] transition-opacity duration-300" />
-            {/* Point principal — plus gros touch target sur mobile */}
-            <circle cx={c.x} cy={c.y} r="7" fill="#000091" stroke="white" stroke-width="2.5" class="city-dot group-hover:fill-[#e1000f] cursor-pointer" />
-            {/* Point intérieur */}
+            <circle cx={c.x} cy={c.y} r="7" fill="#000091" stroke="white" stroke-width="2.5" class="city-dot cursor-pointer" />
             <circle cx={c.x} cy={c.y} r="2.5" fill="white" class="pointer-events-none" />
-            {/* Label — caché sur mobile, visible sur desktop */}
             <text
               x={labelX}
               y={c.y + 5}
               text-anchor={anchor}
-              class="city-label text-[11px] font-bold fill-[#161616] group-hover:fill-[#000091] transition-colors pointer-events-none"
+              class="city-label-hover text-[11px] font-bold fill-[#161616] pointer-events-none"
               style="font-family: Inter, system-ui, sans-serif; paint-order: stroke; stroke: white; stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round;"
             >{v.nom}</text>
           </a>
-          {/* Badge nombre d'experts (hover desktop) */}
-          <g class="city-badge pointer-events-none" transform={`translate(${c.x + 10}, ${c.y - 18})`}>
-            <rect x="0" y="0" width="28" height="18" rx="9" fill="#000091" />
-            <text x="14" y="13" text-anchor="middle" fill="white" font-size="10" font-weight="700" font-family="Inter, system-ui, sans-serif">{v.experts.length}</text>
-          </g>
         </g>
       );
     })}
   </svg>
 
-  {/* Tooltip ville (desktop only) */}
+  {/* Tooltip ville (desktop) */}
   <div id="map-tooltip" class="hidden absolute bg-white border border-border shadow-lg pointer-events-none z-30 text-sm overflow-hidden" style="min-width: 180px;">
     <div class="bg-france-blue px-4 py-2">
       <p class="font-bold text-white text-sm" id="tooltip-ville"></p>
@@ -149,11 +171,10 @@ const regionVilleJSON = JSON.stringify(regionToVille);
     </div>
   </div>
 
-  {/* Tooltip région (desktop only) */}
-  <div id="region-tooltip" class="hidden absolute bg-white/95 backdrop-blur border border-france-blue/20 shadow-md pointer-events-none z-20 px-3 py-1.5 text-xs font-semibold text-france-blue" style="white-space: nowrap;">
-  </div>
+  {/* Tooltip région (desktop) */}
+  <div id="region-tooltip" class="hidden absolute bg-white/95 backdrop-blur border border-france-blue/20 shadow-md pointer-events-none z-20 px-3 py-1.5 text-xs font-semibold text-france-blue" style="white-space: nowrap;"></div>
 
-  {/* Panneau mobile — slide up au tap sur région */}
+  {/* Panneau mobile — slide up au tap */}
   <div id="mobile-panel" class="mobile-panel">
     <div class="flex items-center justify-between gap-3">
       <div class="min-w-0">
@@ -175,7 +196,6 @@ const regionVilleJSON = JSON.stringify(regionToVille);
     cursor: pointer;
   }
 
-  /* Hover desktop */
   @media (hover: hover) {
     .region-path:hover {
       fill: #dce4f0;
@@ -185,7 +205,6 @@ const regionVilleJSON = JSON.stringify(regionToVille);
     }
   }
 
-  /* Région active (tap mobile) */
   .region-path.is-active {
     fill: #d0daf0 !important;
     stroke: #000091;
@@ -196,15 +215,27 @@ const regionVilleJSON = JSON.stringify(regionToVille);
   /* ===== Points villes ===== */
   .city-point {
     opacity: 0;
-    animation: cityAppear 0.5s ease forwards;
+    animation: cityAppear 0.4s ease forwards;
     animation-delay: var(--delay);
   }
 
   @keyframes cityAppear {
-    from { opacity: 0; transform: translateY(6px); }
+    from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
+  /* ===== Labels : cachés par défaut, visibles au hover ===== */
+  .city-label-hover {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  .city-point:hover .city-label-hover,
+  .city-point.is-active .city-label-hover {
+    opacity: 1;
+  }
+
+  /* ===== Points principaux ===== */
   .city-pulse {
     fill: none;
     stroke: #000091;
@@ -228,49 +259,42 @@ const regionVilleJSON = JSON.stringify(regionToVille);
   }
 
   .group:hover .city-dot {
+    fill: #e1000f;
     transform: scale(1.3);
     filter: drop-shadow(0 2px 6px rgba(225,0,15,0.3));
   }
 
-  .city-badge {
-    opacity: 0;
-    transform: translateY(4px);
-    transition: opacity 0.2s ease, transform 0.2s ease;
+  /* ===== Points secondaires ===== */
+  .city-dot-sm {
+    transition: fill 0.2s ease, transform 0.2s ease, r 0.2s ease;
+    transform-origin: center;
+    transform-box: fill-box;
   }
 
-  .city-point:hover .city-badge {
-    opacity: 1;
-    transform: translateY(0);
+  .group:hover .city-dot-sm {
+    fill: #000091;
+    transform: scale(1.4);
   }
 
-  .city-label {
-    opacity: 0;
-    animation: labelFade 0.4s ease forwards;
-    animation-delay: calc(var(--delay) + 0.3s);
-  }
-
-  @keyframes labelFade {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  /* ===== Mobile : labels cachés, dots plus gros ===== */
+  /* ===== Mobile ===== */
   @media (max-width: 767px) {
-    .city-label {
-      display: none;
-    }
-
     .city-dot {
       r: 9;
       stroke-width: 3;
+    }
+
+    .city-dot-sm {
+      r: 6;
+      stroke-width: 2;
     }
 
     .city-pulse {
       stroke-width: 2;
     }
 
-    .city-badge {
-      display: none;
+    /* Sur mobile, labels visibles au tap (via .is-active) */
+    .city-label-hover {
+      font-size: 10px;
     }
   }
 
@@ -319,22 +343,25 @@ const regionVilleJSON = JSON.stringify(regionToVille);
 
   // ===== Desktop : tooltips au hover =====
   if (!isTouch) {
-    // Tooltip villes
     container?.querySelectorAll('.city-point[data-ville]').forEach(point => {
       const link = point.querySelector('a');
       if (!link) return;
+      const isPrimary = point.getAttribute('data-type') === 'primary';
 
       link.addEventListener('mouseenter', () => {
         const ville = point.getAttribute('data-ville');
-        const experts = point.getAttribute('data-experts');
-        const note = point.getAttribute('data-note');
-        if (tooltipVille) tooltipVille.textContent = ville || '';
-        if (tooltipInfo) tooltipInfo.textContent = `${experts} experts recenses — Note : ${note}/5`;
-        tooltip?.classList.remove('hidden');
+        if (isPrimary) {
+          const experts = point.getAttribute('data-experts');
+          const note = point.getAttribute('data-note');
+          if (tooltipVille) tooltipVille.textContent = ville || '';
+          if (tooltipInfo) tooltipInfo.textContent = `${experts} experts recenses — Note : ${note}/5`;
+          tooltip?.classList.remove('hidden');
+        }
         regionTooltip?.classList.add('hidden');
       });
 
       link.addEventListener('mousemove', (e) => {
+        if (!isPrimary) return;
         const rect = container.getBoundingClientRect();
         let x = e.clientX - rect.left + 20;
         let y = e.clientY - rect.top - 20;
@@ -375,10 +402,51 @@ const regionVilleJSON = JSON.stringify(regionToVille);
     });
   }
 
-  // ===== Mobile : tap sur région → panneau slide-up =====
+  // ===== Mobile : tap interactions =====
   if (isTouch || isMobile) {
     let activeRegion = null;
+    let activeCity = null;
 
+    // Tap sur une ville → afficher label + panneau
+    container?.querySelectorAll('.city-point').forEach(point => {
+      point.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const ville = point.getAttribute('data-ville');
+        const slug = point.getAttribute('data-slug');
+        const isPrimary = point.getAttribute('data-type') === 'primary';
+
+        // Clear previous
+        if (activeCity && activeCity !== point) activeCity.classList.remove('is-active');
+        if (activeRegion) { activeRegion.classList.remove('is-active'); activeRegion = null; }
+
+        // Toggle
+        if (activeCity === point) {
+          // Second tap → navigate
+          window.location.href = `/experts/${slug}/`;
+          return;
+        }
+
+        point.classList.add('is-active');
+        activeCity = point;
+
+        // Update panel
+        if (panelRegion) panelRegion.textContent = ville;
+        if (panelSub) {
+          if (isPrimary) {
+            const experts = point.getAttribute('data-experts');
+            panelSub.textContent = `${experts} experts — Tapez a nouveau pour voir`;
+          } else {
+            panelSub.textContent = 'Voir les experts de cette zone';
+          }
+        }
+        if (panelLink) panelLink.setAttribute('href', `/experts/${slug}/`);
+        mobilePanel?.classList.add('is-visible');
+      });
+    });
+
+    // Tap sur une région
     container?.querySelectorAll('.region-path').forEach(path => {
       path.addEventListener('click', (e) => {
         e.preventDefault();
@@ -387,35 +455,30 @@ const regionVilleJSON = JSON.stringify(regionToVille);
         const nom = path.getAttribute('data-region');
         const villeSlug = path.getAttribute('data-ville');
 
-        // Déselectionner l'ancienne région
+        if (activeCity) { activeCity.classList.remove('is-active'); activeCity = null; }
         if (activeRegion) activeRegion.classList.remove('is-active');
 
-        // Si on re-tape la même → fermer
         if (activeRegion === path) {
           activeRegion = null;
           mobilePanel?.classList.remove('is-visible');
           return;
         }
 
-        // Activer la nouvelle
         path.classList.add('is-active');
         activeRegion = path;
 
-        // Mettre à jour le panneau
         if (panelRegion) panelRegion.textContent = nom;
         if (panelSub) panelSub.textContent = 'Trouvez un expert dans cette region';
         if (panelLink && villeSlug) panelLink.setAttribute('href', `/experts/${villeSlug}/`);
-
-        // Slide up
         mobilePanel?.classList.add('is-visible');
       });
     });
 
-    // Tap en dehors → fermer le panneau
+    // Tap en dehors → fermer
     document.addEventListener('click', (e) => {
       if (!container?.contains(e.target)) {
-        if (activeRegion) activeRegion.classList.remove('is-active');
-        activeRegion = null;
+        if (activeRegion) { activeRegion.classList.remove('is-active'); activeRegion = null; }
+        if (activeCity) { activeCity.classList.remove('is-active'); activeCity = null; }
         mobilePanel?.classList.remove('is-visible');
       }
     });
