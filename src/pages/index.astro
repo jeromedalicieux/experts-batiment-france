@@ -50,7 +50,11 @@ const schema = {
         </div>
       </div>
       <!-- Carte de France -->
-      <div class="hidden md:block">
+      <div>
+        <p class="md:hidden text-xs uppercase tracking-wide text-france-blue font-bold mb-2 flex items-center gap-2">
+          <span class="w-6 h-[2px] bg-france-red inline-block"></span>
+          Touchez une region
+        </p>
         <FranceMap />
       </div>
     </div>

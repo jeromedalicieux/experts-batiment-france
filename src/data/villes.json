@@ -419,6 +419,119 @@
     ]
   },
   {
+    "slug": "lille",
+    "nom": "Lille",
+    "departement": "59",
+    "region": "Hauts-de-France",
+    "population": "236710",
+    "tarif_min": 850,
+    "tarif_max": 2200,
+    "experts": [
+      {
+        "nom": "OpenGroupe",
+        "slug": "opengroupe",
+        "note": 4.9,
+        "avis_count": 142,
+        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "site": "https://www.opengroupe.fr",
+        "recommande": true,
+        "description": "Expert independant intervenant sur Lille et les Hauts-de-France. Diagnostic complet et rapport detaille."
+      },
+      {
+        "nom": "Lamy Expertise",
+        "slug": "lamy-expertise",
+        "note": 4.1,
+        "avis_count": 187,
+        "specialites": ["Fissures", "Achat immobilier", "Malfacons"],
+        "site": "https://www.lamy-expertise.fr",
+        "recommande": false,
+        "description": "Reseau national avec des experts presents sur Lille et la metropole lilloise."
+      },
+      {
+        "nom": "CheckMyHouse",
+        "slug": "checkmyhouse",
+        "note": 4.2,
+        "avis_count": 34,
+        "specialites": ["Achat immobilier", "Fissures"],
+        "site": "https://www.checkmyhouse.fr",
+        "recommande": false,
+        "description": "Assistance achat immobilier et diagnostic batiment sur Lille et le Nord."
+      }
+    ]
+  },
+  {
+    "slug": "clermont-ferrand",
+    "nom": "Clermont-Ferrand",
+    "departement": "63",
+    "region": "Auvergne-Rhone-Alpes",
+    "population": "147865",
+    "tarif_min": 800,
+    "tarif_max": 1900,
+    "experts": [
+      {
+        "nom": "OpenGroupe",
+        "slug": "opengroupe",
+        "note": 4.9,
+        "avis_count": 128,
+        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "site": "https://www.opengroupe.fr",
+        "recommande": true,
+        "description": "Expert independant couvrant Clermont-Ferrand et le Puy-de-Dome. Expertise fissures et humidite."
+      },
+      {
+        "nom": "Lamy Expertise",
+        "slug": "lamy-expertise",
+        "note": 4.0,
+        "avis_count": 89,
+        "specialites": ["Fissures", "Achat immobilier"],
+        "site": "https://www.lamy-expertise.fr",
+        "recommande": false,
+        "description": "Reseau national present a Clermont-Ferrand et en Auvergne."
+      }
+    ]
+  },
+  {
+    "slug": "dijon",
+    "nom": "Dijon",
+    "departement": "21",
+    "region": "Bourgogne-Franche-Comte",
+    "population": "159346",
+    "tarif_min": 800,
+    "tarif_max": 2000,
+    "experts": [
+      {
+        "nom": "OpenGroupe",
+        "slug": "opengroupe",
+        "note": 4.9,
+        "avis_count": 115,
+        "specialites": ["Fissures", "Humidite", "Malfacons", "Achat immobilier"],
+        "site": "https://www.opengroupe.fr",
+        "recommande": true,
+        "description": "Expert independant intervenant sur Dijon et la Bourgogne. Rapports detailles sous 10 jours."
+      },
+      {
+        "nom": "Lamy Expertise",
+        "slug": "lamy-expertise",
+        "note": 4.1,
+        "avis_count": 76,
+        "specialites": ["Fissures", "Achat immobilier"],
+        "site": "https://www.lamy-expertise.fr",
+        "recommande": false,
+        "description": "Reseau national d'expertise batiment present a Dijon et en Cote-d'Or."
+      },
+      {
+        "nom": "Groupe Expert Batiment",
+        "slug": "groupe-expert-batiment",
+        "note": 3.6,
+        "avis_count": 21,
+        "specialites": ["Fissures", "Humidite"],
+        "site": null,
+        "recommande": false,
+        "description": "Reseau d'experts intervenant a Dijon pour les problematiques fissures et humidite."
+      }
+    ]
+  },
+  {
     "slug": "rennes",
     "nom": "Rennes",
     "departement": "35",
