@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = "Page introuvable - Experts Batiment France";
+const description = "La page que vous recherchez n'existe pas ou a ete deplacee.";
+---
+
+<Layout title={title} description={description} noindex>
+  <div class="max-w-3xl mx-auto px-4 py-20 text-center">
+    <p class="text-7xl md:text-9xl font-extrabold text-france-blue/20 mb-4">404</p>
+    <h1 class="text-2xl md:text-3xl font-extrabold mb-3">Page introuvable</h1>
+    <p class="text-text-light mb-10">La page que vous recherchez n'existe pas, a ete deplacee ou supprimee.</p>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+      <a href="/" class="bg-france-blue text-white font-bold py-3 px-6 text-sm transition-colors hover:bg-primary-light inline-flex items-center gap-2">
+        Retour a l'accueil
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a href="/experts/" class="border border-border text-text font-bold py-3 px-6 text-sm transition-colors hover:border-france-blue hover:text-france-blue">
+        Annuaire des experts
+      </a>
+    </div>
+
+    <div class="mt-14 bg-white border border-border p-6 text-left max-w-md mx-auto">
+      <p class="text-xs font-bold uppercase tracking-wide text-text-light mb-3">Pages populaires</p>
+      <ul class="space-y-2 text-sm">
+        <li><a href="/classement/" class="text-france-blue underline underline-offset-2 hover:text-accent">Classement des meilleurs experts 2026</a></li>
+        <li><a href="/tarifs/" class="text-france-blue underline underline-offset-2 hover:text-accent">Grille tarifaire par ville</a></li>
+        <li><a href="/guide/" class="text-france-blue underline underline-offset-2 hover:text-accent">Guide complet de l'expertise batiment</a></li>
+        <li><a href="/devis/" class="text-france-blue underline underline-offset-2 hover:text-accent">Demander un devis gratuit</a></li>
+      </ul>
+    </div>
+  </div>
+</Layout>
